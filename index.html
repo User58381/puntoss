@@ -1,2420 +1,775 @@
-<!DOCTYPE html><html lang="es">
+<!doctype html>
+<html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Tabla de Puntos — 3.º A</title><style>
-  body{
-    font-family:"Comic Sans MS","Comic Sans","Comic Neue",cursive;
-    background:#fff;
-    color:#111;
-    margin:0;
-    text-align:center;
-  }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7f6">
+<title>Club de las estrellas · Puntos de 3.º A</title>
+<style>
+:root{--bg:#f4f7f6;--paper:#fff;--ink:#203631;--muted:#637870;--line:#dde8e2;--green:#176b53;--mint:#e5f4e9;--gold:#eab844;--gold-soft:#fff3cf;--purple:#7364b3;--shadow:0 8px 28px #173b2910;--round:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"Aptos","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}[hidden]{display:none!important}button,input,summary{-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #8470d4;outline-offset:4px}h1,h2,h3,p{margin:0}button{touch-action:manipulation}svg{display:block}.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.skip{position:fixed;top:-80px;left:16px;z-index:200;background:white;padding:12px;border-radius:12px}.skip:focus{top:10px}
+.shell{max-width:1520px;padding:0 40px;margin:auto}.topbar{border-bottom:1px solid var(--line);background:#fffffff0}.topbar-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;text-align:left}.brand-mark{width:43px;height:43px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:#ffe491}.brand-mark svg{width:29px;height:29px}.brand strong{display:block;letter-spacing:-.4px;font-size:18px}.brand small{font-size:11px;color:var(--muted);display:block;margin-top:1px}.top-actions{display:flex;align-items:center;gap:9px}.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:750;background:white;color:var(--ink);line-height:1.3}.btn:hover{background:#f0f6f2}.btn.primary{background:var(--green);border-color:var(--green);color:white;box-shadow:0 3px 0 #0e4636}.btn.primary:hover{background:#115942}.btn.icon-only{padding:10px;width:44px;flex-shrink:0}.btn.active{background:var(--mint);border-color:#bad5c3;color:var(--green)}
+main{padding-top:26px;padding-bottom:35px}.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;min-height:238px;overflow:hidden;border:1px solid #cfdfd2;border-radius:28px;background:#e8f3e7;box-shadow:0 4px 0 #d5e5d7;padding:30px 36px}.hero:after{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:#dbeccc;right:-140px;top:-185px;pointer-events:none}.hero-copy{position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:850;color:var(--green);display:flex;align-items:center;gap:8px}.group-pill{letter-spacing:0;text-transform:none;padding:3px 9px;border-radius:7px;background:#fff8;font-size:12px}h1{font-size:clamp(30px,3.2vw,48px);line-height:1.12;letter-spacing:-1.9px;font-weight:900;margin:13px 0 12px;max-width:800px}h1 span{color:var(--green)}.hero-copy>p{color:#4e6c5b;font-size:15px;max-width:670px}.hero-bottom{margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.date-line{font-size:12px;font-weight:650;color:#4f695c;display:flex;align-items:center;gap:7px}.date-line .icon{width:16px;height:16px}.hero-art{position:relative;height:180px;z-index:1;display:grid;place-items:center}.hero-star{width:160px;height:160px;filter:drop-shadow(0 14px 0 #aac88760);transform:rotate(9deg)}.mini-star{position:absolute;width:24px;height:24px;color:#8bac77}.mini-star.s1{left:12px;top:28px;transform:rotate(-15deg)}.mini-star.s2{right:16px;bottom:14px;color:#608753;width:33px;height:33px}.mini-star.s3{right:55px;top:2px;color:#fff;width:18px;height:18px}.orbit{position:absolute;left:12%;right:8%;height:110px;border:1px dashed #aac19a;border-radius:50%;transform:rotate(-25deg);top:40px}.art-tag{position:absolute;right:0;bottom:-6px;padding:8px 13px;border-radius:11px;transform:rotate(-5deg);background:white;box-shadow:0 4px 0 #ccddc2;font-size:12px;font-weight:800;color:var(--green)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:25px 0 20px}.metric{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px 20px;display:flex;gap:15px;align-items:center}.metric-icon{width:45px;height:45px;flex-shrink:0;border-radius:14px;background:var(--gold-soft);color:#986919;display:grid;place-items:center}.metric:nth-child(2) .metric-icon{background:#e9e7fb;color:#6b59a6}.metric:nth-child(3) .metric-icon{background:var(--mint);color:var(--green)}.metric p{font-size:12px;color:var(--muted);font-weight:650}.metric strong{font-size:29px;letter-spacing:-1px;line-height:1.2;font-variant-numeric:tabular-nums}.metric small{color:var(--muted);font-size:11px;margin-left:6px}.metric div{min-width:0}
+.toolbar{background:white;border:1px solid var(--line);border-radius:18px;padding:13px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.control{display:flex;align-items:center;gap:9px}.control label{font-size:12px;font-weight:750;color:var(--muted)}input[type="date"],input[type="search"]{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fbfdfb;color:var(--ink);padding:9px 11px;font-size:14px;min-width:0}input[type="date"]{max-width:175px}input[type="search"]{width:100%;padding-left:37px}.search{position:relative;flex:1;min-width:165px;max-width:280px}.search .icon{position:absolute;top:13px;left:12px;color:var(--muted);width:17px;height:17px}.toggle{display:flex;align-items:center;gap:7px;min-height:44px;font-size:12px;font-weight:650;cursor:pointer;color:var(--muted)}.toggle input{width:17px;height:17px;accent-color:var(--green)}.view-switch{margin-left:auto;display:flex;gap:3px;background:var(--bg);border-radius:10px;padding:3px}.view-switch button{border:0;background:transparent;color:var(--muted);border-radius:8px;min-height:38px;padding:8px 11px;font-size:12px;font-weight:750;display:flex;align-items:center;gap:6px}.view-switch button[aria-pressed="true"]{background:white;color:var(--green);box-shadow:0 2px 7px #20363112}.view-switch .icon{width:16px;height:16px}
+.status-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 2px 23px;font-size:12px;color:var(--muted);min-height:30px;flex-wrap:wrap}.connection{display:flex;align-items:center;gap:7px;font-weight:700;color:var(--green)}.dot{width:7px;height:7px;border-radius:50%;background:#399166;box-shadow:0 0 0 3px #3b946516}.connection.warning{color:#946915}.connection.warning .dot{background:#bc8a30;box-shadow:none}.connection.offline{color:#a64636}.connection.offline .dot{background:#b45540;box-shadow:none}.status-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.status-actions button{font-size:11px;min-height:35px;padding:7px 10px}.status-actions .toggle{min-height:35px;font-size:11px}.status-actions .icon{width:15px;height:15px}.notice{background:#fff5dc;border:1px solid #efdeb2;border-radius:12px;padding:12px 16px;margin:0 0 20px;color:#7e6121;font-size:13px}.notice a{color:inherit}.board-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}.board-heading h2{font-size:22px;letter-spacing:-.7px;line-height:1.3}.board-heading p{font-size:12px;color:var(--muted);margin-top:4px}.board-caption{color:var(--muted);font-size:12px;text-align:right}.historical{display:inline-flex;align-items:center;gap:7px;color:#75611c;background:#fff3cb;border:1px solid #ead999;padding:5px 10px;border-radius:7px;font-size:11px;font-weight:750;margin-bottom:8px}
+.student-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;align-items:stretch}.student-card{--tint:#e9f4ec;--tone:#2e7656;position:relative;background:white;border:1px solid var(--line);border-radius:19px;padding:18px;overflow:hidden;box-shadow:0 3px 0 #e4ece6;min-width:0}.student-card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--tone);opacity:.68}.student-top{display:flex;align-items:center;gap:10px;min-height:47px}.avatar{background:var(--tint);color:var(--tone);border-radius:13px;width:41px;height:43px;flex-shrink:0;display:grid;place-items:center;font-size:14px;font-weight:850;letter-spacing:-.5px}.student-name{font-size:14px;font-weight:850;line-height:1.35;letter-spacing:-.15px;overflow-wrap:anywhere;flex:1}.attendance-tag{font-size:10px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:4px}.attendance-tag .icon{width:11px;height:11px}.attendance-tag.present{color:var(--green)}.score-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px}.score{font-size:43px;font-weight:900;line-height:1;letter-spacing:-1.7px;font-variant-numeric:tabular-nums;color:var(--ink)}.score-label{font-size:10px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.7px;display:block;margin-top:4px}.reward-stars{min-width:0;max-width:135px;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:3px;line-height:1.35;font-size:16px;text-align:right;filter:saturate(.9)}.reward-stars .reward-count{font-size:12px;align-self:center;font-weight:750;color:#92701a}.reward-stars .extra-rewards{font-size:15px;width:100%}.rank{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:850;color:var(--tone);line-height:1.4;min-height:28px;padding:5px 8px;border-radius:7px;background:var(--tint);width:fit-content;max-width:100%}.rank-icon{font-size:12px;white-space:nowrap}.rank-track{height:5px;background:#edf1ee;border-radius:6px;margin-top:12px;overflow:hidden}.rank-track>span{display:block;height:100%;background:var(--tone);border-radius:6px;opacity:.7;transition:width .6s ease}.next-rank{display:flex;justify-content:space-between;gap:5px;color:var(--muted);font-size:10px;margin-top:6px}.work-tag{font-size:10px;font-weight:700;color:var(--muted);margin-top:9px}.work-tag.done{color:var(--green)}.earned{animation:cardGlow 1.4s ease-out}.earned .score{color:var(--green)}@keyframes cardGlow{0%,25%{box-shadow:0 0 0 3px #e9be55,0 0 25px #edc56140;transform:translateY(-3px)}100%{box-shadow:0 3px 0 #e4ece6;transform:none}}
+.reward-svg{width:20px;height:20px;flex-shrink:0;color:#dfb341;display:inline-block;vertical-align:middle}.reward-svg.small{width:15px;height:15px;color:#e5bb50}.reward-svg.galaxy{color:#8a70bd}.reward-stars>span{display:inline-flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;max-width:100%;gap:2px}.reward-stars .extra-rewards{display:flex;justify-content:flex-end;gap:4px}.rank-glyph{width:13px;height:13px;display:inline-block;vertical-align:middle;flex-shrink:0}.rank-icon{display:inline-flex;align-items:center;gap:1px}.cele-rank .rank-glyph{width:17px;height:17px;margin:0 3px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:17px;background:white}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}caption{text-align:left;padding:14px 18px;font-weight:750;font-size:12px;color:var(--muted)}thead{background:#e8f0e9}th{padding:13px 17px;font-size:11px;color:#456452;white-space:nowrap}td{padding:14px 17px;border-top:1px solid var(--line);vertical-align:middle}td.name-cell{font-weight:750;min-width:200px}.table-score{font-size:22px;font-weight:900;white-space:nowrap}.small-tag{display:inline-flex;padding:4px 8px;border-radius:6px;font-size:11px;background:var(--mint);color:var(--green);white-space:nowrap}.small-tag.unknown{background:#f1f2ed;color:var(--muted)}td .reward-stars{justify-content:flex-start;max-width:170px;min-width:90px}.empty{grid-column:1/-1;text-align:center;border:1px dashed #c6d8cc;border-radius:20px;padding:45px 24px;background:#ffffff80}.empty .empty-star{color:#c6a246;width:54px;height:54px;margin:0 auto 16px}.empty h3{font-size:21px;margin-bottom:9px;letter-spacing:-.5px}.empty p{font-size:14px;color:var(--muted);max-width:500px;margin:0 auto}.empty .btn{margin-top:18px}.skeleton{height:246px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(110deg,#edf1ed 25%,#f8fbf8 43%,#edf1ed 61%);background-size:200% 100%;animation:skeleton 1.8s ease-in-out infinite}@keyframes skeleton{to{background-position:-200% 0}}
+.recent{margin-top:24px;padding:17px 20px;background:#eff3eb;border:1px solid #dfe7d7;border-radius:17px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.recent-title{font-size:12px;font-weight:850;color:#5a6f4b;display:flex;align-items:center;gap:7px;white-space:nowrap}.recent-title .icon{width:16px;height:16px}.recent-items{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:0;font-size:11px;flex:1}.recent-items li{padding:5px 9px;background:white;border-radius:8px;border:1px solid #dce6d3;color:#57704c}.recent-items strong{color:#2b6b47}.help{margin-top:23px;padding:0 17px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px}.help summary{cursor:pointer;padding:15px 0;font-weight:750;color:#50685a}.help p{margin:0 0 13px;max-width:950px;line-height:1.8}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:25px;padding-top:22px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.loading-icon{animation:spin 1.2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+/* Una sola celebración a la vez, dentro de la ventana, sin bloquear controles. */
+#celebration-layer{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}#confetti{position:absolute;inset:0;width:100%;height:100%}.celebration{position:absolute;width:min(450px,calc(100vw - 30px));border:2px solid #fff;padding:25px 25px 22px;border-radius:30px;text-align:center;background:#fffdf6;color:#263d32;box-shadow:0 22px 80px #14372740,0 0 0 7px #ffffff65;transform-origin:50% 70%;overflow:hidden;animation:popIn .5s cubic-bezier(.2,1.3,.45,1) both}.celebration:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0,#f9e7a7aa,transparent 65%)}.celebration[data-variant="1"]:before{background:radial-gradient(ellipse at 50% 0,#d0eedaaa,transparent 65%)}.celebration[data-variant="2"]:before{background:radial-gradient(ellipse at 50% 0,#e3d6ffaa,transparent 65%)}.celebration.leaving{animation:popOut .35s ease-in both}.cele-star{margin:0 auto 5px;width:63px;height:63px;filter:drop-shadow(0 5px 0 #cba32e25)}.cele-kicker{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#907025;margin-bottom:10px}.cele-name{font-size:clamp(20px,3vw,29px);font-weight:900;letter-spacing:-.8px;line-height:1.17;overflow-wrap:anywhere;margin-bottom:13px}.cele-gain{font-size:clamp(48px,8vw,72px);font-weight:950;letter-spacing:-3px;line-height:1;color:var(--green)}.cele-gain span{display:block;letter-spacing:1px;font-size:12px;text-transform:uppercase;margin-top:4px}.cele-total{display:inline-flex;align-items:baseline;gap:7px;font-size:15px;background:#e8f1e7;border-radius:12px;padding:10px 16px;margin-top:18px;color:#41604a}.cele-total strong{font-size:26px;letter-spacing:-.8px;font-weight:900}.cele-rank{font-size:12px;color:#715ea7;font-weight:850;margin-top:10px}.cele-demo{position:absolute;right:12px;top:12px;background:#ebedf1;color:#65716d;border-radius:6px;padding:3px 7px;font-size:9px;font-weight:800}@keyframes popIn{from{opacity:0;transform:scale(.8) rotate(-5deg) translateY(18px)}to{opacity:1;transform:scale(1) rotate(0) translateY(0)}}@keyframes popOut{to{opacity:0;transform:scale(.92) translateY(-12px)}}
+@media(min-width:1650px){.shell{max-width:1800px}.student-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1120px){.shell{padding:0 24px}.student-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr) 240px;padding:27px}.hero-art{height:165px}.hero-star{width:140px;height:140px}.art-tag{right:-6px}.toolbar{gap:9px}.control label{display:none}.summary{gap:11px}.metric{padding:16px;gap:11px}}
+@media(max-width:760px){.shell{padding:0 16px}.topbar-inner{min-height:75px;gap:10px}.brand strong{font-size:16px}.brand small{font-size:10px}.brand-mark{width:36px;height:38px;border-radius:12px}.brand-mark svg{width:24px;height:24px}.top-actions{gap:6px}.top-actions .btn{font-size:12px;padding:10px}.top-actions .fullscreen-label{display:none}#fullBtn{width:44px}.hero{grid-template-columns:minmax(0,1fr) 105px;min-height:212px;padding:23px 20px;border-radius:23px}main{padding-top:17px}h1{font-size:33px;letter-spacing:-1.2px;margin-top:12px}.hero-copy>p{font-size:13px}.hero-art{height:130px;margin-right:-10px}.hero-star{width:100px;height:100px}.orbit{height:65px;left:-10px;right:-15px;top:36px}.hero-bottom{margin-top:17px}.hero:after{width:300px;height:300px;right:-120px;top:-70px}.art-tag,.mini-star.s1,.mini-star.s3{display:none}.mini-star.s2{width:18px;height:18px;right:0}.eyebrow{font-size:9px;letter-spacing:1px}.group-pill{font-size:10px;padding:2px 6px}.date-line{font-size:11px;align-items:flex-start}.date-line .icon{margin-top:2px}.summary{gap:8px;margin-top:19px;margin-bottom:14px}.metric{display:block;padding:13px 10px;border-radius:14px}.metric-icon{width:29px;height:29px;border-radius:9px;margin-bottom:9px}.metric-icon .icon{width:17px;height:17px}.metric p{font-size:10px;margin-bottom:4px}.metric strong{font-size:27px}.metric small{display:block;margin:3px 0 0;font-size:10px}.toolbar{padding:11px;border-radius:15px}.control{flex:1}.control input{flex:1;width:100%;max-width:none;min-width:0;font-size:16px}.search{flex:1 1 100%;max-width:none;order:2}.search input{font-size:16px}.toggle{font-size:11px;flex:1}.toolbar>.toggle{order:3}.view-switch{order:4;margin-left:0}.status-row{font-size:11px;gap:8px;margin:12px 2px 19px}.status-actions{width:100%;justify-content:space-between;gap:8px}.status-actions .toggle{flex:0 0 auto}.board-heading h2{font-size:20px}.board-caption{font-size:10px;max-width:100px}.student-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.student-card{padding:13px 11px;border-radius:15px}.student-top{display:block;min-height:100px}.avatar{width:33px;height:33px;font-size:12px;border-radius:10px;margin-bottom:7px}.student-name{font-size:12px;line-height:1.35}.attendance-tag{font-size:9px}.score-line{margin:12px 0 9px;align-items:flex-end;gap:4px}.score{font-size:36px;letter-spacing:-1.3px}.score-label{font-size:8px}.reward-stars{font-size:13px;gap:1px;max-width:65px}.reward-stars .extra-rewards{font-size:12px}.reward-stars .reward-count{font-size:10px}.rank{font-size:9px;padding:4px 5px;gap:3px;min-height:33px}.rank-icon{font-size:10px}.next-rank{font-size:9px;display:block}.next-rank span{display:block}.work-tag{font-size:9px}.recent{padding:14px;gap:10px}.recent-title{font-size:11px}.recent-items{flex-basis:100%}.footer{font-size:10px}.celebration{padding:22px 18px 19px;border-radius:24px}.cele-star{width:50px;height:50px}.cele-name{font-size:23px}.cele-total{font-size:13px}.cele-total strong{font-size:23px}.cele-kicker{font-size:10px}.presentation .shell{padding-left:12px;padding-right:12px}.presentation .student-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.presentation .student-name{font-size:12px}.presentation .student-top{min-height:100px}}
+@media(max-width:360px){.shell{padding:0 12px}.brand small{display:none}.brand{gap:7px}.brand strong{font-size:15px}.top-actions .btn{padding:9px;font-size:11px}.top-actions .icon{width:17px;height:17px}.hero{padding:21px 16px;grid-template-columns:minmax(0,1fr) 67px}h1{font-size:30px}.hero-star{width:85px;height:85px}.hero-copy>p{font-size:12px}.student-grid{gap:9px}.student-card{padding:12px 9px}.student-name{font-size:11px}.rank-icon{display:none}.metric p{font-size:9px}.metric strong{font-size:25px}}
+@media(max-height:550px){.celebration{padding:14px 18px}.cele-star{display:none}.cele-kicker{margin-bottom:7px;font-size:10px}.cele-name{font-size:20px;margin-bottom:8px}.cele-gain{font-size:42px}.cele-total{margin-top:11px;padding:6px 13px}.cele-total strong{font-size:22px}.cele-rank{margin-top:6px}}
 
-  h1{
-    margin:18px 0 6px;
-    font-size:32px;
-  }
+/* PROYECTOR: páginas horizontales; el recorrido no se reinicia al leer la hoja. */
+.projector-only{display:none}
+body.presentation{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#edf4ec}
+.presentation .topbar{flex-shrink:0;background:#fff}
+.presentation .topbar-inner{min-height:72px;padding-top:8px;padding-bottom:8px}
+.presentation .shell{max-width:none;width:100%;padding-left:clamp(16px,2.4vw,46px);padding-right:clamp(16px,2.4vw,46px)}
+.presentation main{min-height:0;flex:1;display:flex;flex-direction:column;padding-top:12px;padding-bottom:14px}
+.presentation .hero,.presentation .summary,.presentation .toolbar,.presentation .status-actions,.presentation .help,.presentation .footer,.presentation .recent,.presentation #board{display:none}
+.presentation .projector-only{display:inline-flex}
+.presentation .status-row{flex-shrink:0;min-height:22px;margin:0 0 8px;font-size:12px}
+.presentation .notice{flex-shrink:0;margin:0 0 7px;padding:7px 12px;font-size:12px;max-height:56px;overflow:auto}
+.projector{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(10px,2vh,22px)}
+.projector-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-shrink:0}
+.projector-eyebrow{font-size:11px;color:var(--green);font-weight:850;letter-spacing:1.7px;text-transform:uppercase;margin-bottom:2px}
+.projector-heading h2{font-size:clamp(24px,2.7vw,42px);letter-spacing:-1px;line-height:1.15}
+.projector-heading h2 span{color:var(--green)}
+.projector-date{font-size:clamp(12px,1vw,17px);color:#526c5d;margin-top:5px}
+.projector-total{display:flex;align-items:center;gap:12px;background:#fff9e5;border:1px solid #eaddb2;border-radius:17px;padding:10px 19px;flex-shrink:0}
+.projector-total>svg{width:36px;height:36px;color:#c29935}
+.projector-total small{display:block;color:#705c2c;font-size:12px;font-weight:700}
+.projector-total strong{font-size:clamp(28px,3vw,44px);font-weight:900;line-height:1.1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.projector-viewport{flex:1;min-height:0;overflow:hidden;border-radius:22px;position:relative}
+.projector-track{height:100%;display:flex;align-items:stretch;transition:transform .8s cubic-bezier(.25,.8,.25,1);will-change:transform}
+.projector-track.instant{transition:none}
+.projector-page{flex:0 0 100%;width:100%;min-width:0;display:grid;grid-template-columns:repeat(var(--projector-columns,4),minmax(0,1fr));gap:clamp(12px,1.4vw,26px);padding:4px 3px 7px;align-items:stretch}
+.projector .student-card{display:flex;flex-direction:column;padding:clamp(18px,1.6vw,31px);border-radius:22px;box-shadow:0 4px 0 #d4e2d7;overflow:hidden;min-height:0}
+.projector .student-card>*{flex-shrink:0}
+.projector .student-card:before{height:7px;opacity:.85}
+.projector .student-top{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:0}
+.projector .avatar{width:52px;height:52px;min-height:52px;font-size:20px;border-radius:16px;margin:0}
+.projector .student-name{font-size:clamp(24px,2.1vw,36px);font-weight:850;line-height:1.17;letter-spacing:-.7px}
+.projector .attendance-tag{font-size:clamp(11px,1vw,16px);margin-top:8px}
+.projector .attendance-tag .icon{width:15px;height:15px}
+.projector .attendance-tag.absent{color:#936d22}
+.projector .score-line{display:block;margin:auto 0 16px;padding-top:15px}
+.projector .score{font-size:clamp(72px,7.2vw,136px);font-weight:900;letter-spacing:-4px;line-height:1.06}
+.projector .score-label{font-size:clamp(11px,1vw,15px);margin-top:2px;letter-spacing:1px}
+.projector .reward-stars{max-width:100%;min-height:30px;justify-content:flex-start;margin-top:15px;gap:5px}
+.projector .reward-stars>span{justify-content:flex-start}
+.projector .reward-svg{width:27px;height:27px}
+.projector .reward-svg.small{width:23px;height:23px}
+.projector .reward-stars .extra-rewards{width:auto;justify-content:flex-start;margin-left:5px}
+.projector .reward-stars .reward-count{font-size:17px}
+.projector .rank{font-size:clamp(12px,1.15vw,18px);min-height:42px;padding:8px 10px;border-radius:10px;gap:6px}
+.projector .rank-icon{display:inline-flex}
+.projector .rank-glyph{width:18px;height:18px}
+.projector .rank-track{height:7px;margin-top:14px;flex-shrink:0}
+.projector .next-rank{display:block;font-size:clamp(11px,1vw,15px);margin-top:7px;line-height:1.35}
+.projector .work-tag{display:none}
+.projector-footer{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 3px}
+.projector-page-info{min-width:0}
+.projector-page-info strong{font-size:clamp(14px,1.4vw,21px);font-weight:850;display:block}
+.projector-page-info span{font-size:12px;color:#577061}
+.projector-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.projector-controls .btn{min-height:44px}
+.projector-controls label{font-size:12px;font-weight:700;color:#50695a;display:flex;gap:7px;align-items:center;margin-left:7px}
+.projector-controls select{min-height:44px;border:1px solid #c8d9cd;color:var(--ink);border-radius:10px;background:white;padding:8px;font-size:13px;font-weight:700}
+.projector-progress{height:4px;border-radius:5px;background:#dce8da;overflow:hidden;flex-shrink:0;margin-top:-3px}
+.projector-progress>span{height:100%;background:#528d62;display:block;transform-origin:left;transform:scaleX(0)}
+@keyframes projectorCountdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.presentation .celebration{width:min(720px,calc(100vw - 36px));padding:clamp(20px,3vh,36px);border-radius:32px}
+.presentation .cele-name{font-size:clamp(26px,3.2vw,52px)}
+.presentation .cele-gain{font-size:clamp(66px,8vw,115px)}
+.presentation .cele-total{font-size:clamp(16px,1.6vw,24px)}
+.presentation .cele-total strong{font-size:clamp(30px,3vw,44px)}
+.presentation .cele-rank{font-size:clamp(14px,1.5vw,22px)}
+.presentation .cele-kicker{font-size:clamp(12px,1.2vw,18px)}
+.presentation .cele-star{width:76px;height:76px}
+@media(max-height:720px){.presentation .topbar-inner{min-height:60px;padding-top:5px;padding-bottom:5px}.presentation .brand small{display:none}.projector{gap:10px}.projector-heading h2{font-size:28px}.projector-total{padding:6px 14px}.projector-total strong{font-size:30px}.projector .student-card{padding:16px 18px}.projector .student-top{display:block}.projector .avatar{display:none}.projector .student-name{font-size:clamp(23px,2.2vw,30px)}.projector .score-line{margin-bottom:10px;padding-top:8px}.projector .score{font-size:clamp(65px,7vw,100px)}.projector .reward-stars{margin-top:9px}.projector .rank-track{margin-top:9px}.presentation .celebration{padding:18px 22px}.presentation .cele-star{width:46px;height:46px}.presentation .cele-gain{font-size:72px}.presentation .cele-total{margin-top:10px}}
+@media(max-width:700px){.presentation .shell{padding-left:12px;padding-right:12px}.presentation .brand strong{font-size:14px}.presentation .brand small{display:none}.presentation .brand-mark{width:30px;height:34px}.presentation .top-actions{gap:4px}.presentation .top-actions .btn{padding:8px;font-size:11px;gap:4px}.presentation .top-actions .icon{width:17px}.presentation .top-actions .fullscreen-label{display:none}.presentation #fullBtn{width:40px}.projector-heading{gap:8px}.projector-eyebrow{font-size:9px}.projector-heading h2{font-size:24px}.projector-date{font-size:11px}.projector-total{padding:8px 10px;gap:6px;border-radius:12px}.projector-total>svg{width:22px;height:22px}.projector-total small{font-size:9px}.projector-total strong{font-size:26px}.projector .student-top{display:flex;flex-direction:row;gap:13px}.projector .student-name{font-size:25px}.projector .score-line{display:flex;align-items:center;justify-content:space-between;gap:10px}.projector .score{font-size:82px}.projector .reward-stars{max-width:110px}.projector-footer{flex-wrap:wrap;gap:7px}.projector-page-info{width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center}.projector-page-info strong{font-size:13px}.projector-page-info span{font-size:10px;max-width:50%;text-align:right}.projector-controls{width:100%;justify-content:space-between;gap:4px}.projector-controls label{font-size:10px;margin:0}.projector-controls .btn{font-size:12px;padding:8px}.projector-controls .icon-only{width:40px}.projector .rank{font-size:14px}.projector .next-rank{font-size:12px}.presentation .cele-star{width:52px;height:52px}}
+@media(max-height:510px){.presentation .status-row{display:none}.presentation .topbar-inner{min-height:49px}.presentation .topbar .btn{min-height:36px}.projector-heading .projector-eyebrow,.projector-date,.projector-total,.projector .attendance-tag,.projector .rank-track,.projector .next-rank,.projector .avatar{display:none}.projector-heading h2{font-size:20px}.projector .student-card{padding:10px 14px}.projector .student-top{display:block}.projector .student-name{font-size:20px}.projector .score-line{display:flex;align-items:center;padding-top:4px;margin: auto 0 5px}.projector .score{font-size:50px;letter-spacing:-2px}.projector .reward-stars{max-width:85px;margin:0;min-height:0}.projector .reward-svg{width:20px;height:20px}.projector .reward-svg.small{width:16px;height:16px}.projector .rank{font-size:11px;min-height:26px;padding:4px 6px}.projector-footer{flex-wrap:nowrap}.projector-page-info{display:block;width:auto}.projector-page-info span{display:none}.projector-controls{width:auto}.presentation .cele-name{font-size:25px;margin-bottom:6px}.presentation .cele-star{width:32px;height:32px}.presentation .cele-gain{font-size:48px}.presentation .cele-total{font-size:13px;padding:6px 9px}.presentation .cele-total strong{font-size:25px}.presentation .cele-rank{font-size:12px}.presentation .cele-kicker{font-size:10px;margin-bottom:5px}}
 
-  #grupo{
-    font-size:20px;
-    font-weight:bold;
-    margin-bottom:8px;
-  }
-
-  #fecha{
-    margin:16px auto 10px;
-    padding:8px 12px;
-    border:1px solid #e5e5e5;
-    border-radius:10px;
-    background:#f7f7f7;
-    font-weight:bold;
-  }
-
-  .controls{
-    display:flex;
-    gap:10px;
-    justify-content:center;
-    flex-wrap:wrap;
-    margin:8px 0;
-  }
-
-  .controls input{
-    padding:8px 10px;
-    border:1px solid #d0d0d0;
-    border-radius:8px;
-  }
-
-  .toggle{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    padding:6px 10px;
-    border:1px solid #e0e0e0;
-    border-radius:999px;
-    background:#fafafa;
-  }
-
-  #status{
-    font-size:14px;
-    color:#666;
-    margin:6px 0 12px;
-  }
-
-  table{
-    width:96%;
-    max-width:1200px;
-    margin:auto;
-    border-collapse:collapse;
-    border:1px solid #e0e0e0;
-    background:#fff;
-  }
-
-  th,
-  td{
-    border:1px solid #d6d6d6;
-    padding:10px;
-    text-align:center;
-  }
-
-  thead th{
-    background:gold;
-    position:sticky;
-    top:0;
-  }
-</style></head><body><h1>Tabla de Puntos</h1><div id="grupo">
-  3.º A
-</div><div id="fecha"></div><div class="controls"><input
-type="date"
-id="filtroFecha"
-onchange="render()"/>
-
-<input
-type="text"
-id="buscador"
-placeholder="Buscar alumno..."
-onkeyup="filtrarTabla()"/>
-
-  <label class="toggle"><input
-  type="checkbox"
-  id="mostrarTodos"
-  onchange="render()"/>
-
-Mostrar todos (incluye sin puntos)
-
-  </label></div><div id="status">
-  Cargando datos…
-</div><table>  <thead><tr>
-  <th>Fecha</th>
-  <th>Alumno</th>
-  <th>Asistencia</th>
-  <th>Puntos</th>
-  <th>Trabajó</th>
-  <th>Rango</th>
-  <th>Recompensas</th>
-</tr>
-
-  </thead>  <tbody id="tablaPuntos"><tr>
-  <td colspan="7">
-    Cargando…
-  </td>
-</tr>
-
-  </tbody></table><script>
-
-/* =========================================================
-   CONFIGURACIÓN — 3.º A
-========================================================= */
-
-const SHEET_ID =
-"1MgrR0DQauHSVhEu8WTjKgfLTMhtDPcSdFAibZKSwbo8";
-
-
-/* Hoja Puntos */
-const GID_PUNTOS =
-"0";
-
-
-/* Nombre de la pestaña de asistencia */
-const SHEET_ASIST =
-"Asistencia";
-
-
-/* GID nuevo de Asistencia */
-const GID_ASISTENCIA =
-"1076394102";
-
-
-/* Grupo */
-const GROUP_LABEL =
-"3.º A";
-
-
-
-/* =========================================================
-   UTILIDADES
-========================================================= */
-
-function setStatus(t){
-
-  const el =
-  document.getElementById(
-    "status"
-  );
-
-  if(el)
-    el.textContent = t;
-
-  console.log(
-    "[STATUS]",
-    t
-  );
-
+/* Los nombres largos conservan todo su texto; primero se simplifica el adorno. */
+.projector .student-card.compact .avatar{display:none}
+.projector .student-card.compact .student-name{font-size:clamp(22px,1.95vw,32px)}
+.projector .student-card.compact .student-top{display:block}
+.projector .student-card.compact .score{font-size:clamp(62px,6.2vw,112px)}
+.projector .student-card.compact .score-line{padding-top:8px;margin-bottom:10px}
+.projector .student-card.tight .rank-track,.projector .student-card.tight .next-rank{display:none}
+.projector .student-card.tight .score-line{display:flex;align-items:center;gap:8px}
+.projector .student-card.tight .score{font-size:clamp(46px,5.4vw,90px)}
+.projector .student-card.tight .reward-stars{max-width:90px;margin-top:0;min-height:0}
+.projector .student-card.tight .reward-svg{width:21px;height:21px}
+.projector .student-card.tight .reward-svg.small{width:17px;height:17px}
+.projector .student-card.tight .rank{min-height:28px;font-size:12px;padding:5px 7px}
+@media(max-height:510px){.projector .student-card.compact .student-name{font-size:20px}.projector .student-card.compact .score{font-size:46px}.projector .student-card.compact .score-line{margin-bottom:5px;padding-top:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.skeleton{background:#edf1ed}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="star" viewBox="0 0 100 100"><path d="m50 6 13.2 26.6 29.4 4.3-21.3 20.8 5 29.3L50 73.2 23.7 87l5-29.3L7.4 36.9l29.4-4.3Z" fill="currentColor"/></symbol>
+<symbol id="star-face" viewBox="0 0 150 150"><path d="m75 10 19 39 43 6-31 30 7 43-38-20-38 20 7-43-31-30 43-6Z" fill="#c99a2f" transform="translate(0 5)"/><path d="m75 5 19 39 43 6-31 30 7 43-38-20-38 20 7-43-31-30 43-6Z" fill="#f5cc58"/><path d="m75 5 19 39 43 6-41 13-21-24-19 5Z" fill="#ffe99b"/><ellipse cx="62" cy="74" rx="3.4" ry="4.5" fill="#6c5423"/><ellipse cx="87" cy="74" rx="3.4" ry="4.5" fill="#6c5423"/><path d="M67 87q8 7 16 0" stroke="#6c5423" fill="none" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="54" cy="84" rx="6" ry="3.5" fill="#efa454" opacity=".7"/><ellipse cx="96" cy="84" rx="6" ry="3.5" fill="#efa454" opacity=".7"/></symbol>
+<symbol id="reward-rainbow" viewBox="0 0 24 24"><path d="M3 20v-5a9 9 0 0 1 18 0v5" stroke="#d57b73" stroke-width="3" fill="none"/><path d="M6 20v-5a6 6 0 0 1 12 0v5" stroke="#e3bb50" stroke-width="3" fill="none"/><path d="M9 20v-5a3 3 0 0 1 6 0v5" stroke="#67a795" stroke-width="3" fill="none"/></symbol>
+<symbol id="reward-galaxy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-30 12 12)" stroke="#bba6db" stroke-width="1.8" fill="none"/><circle cx="19" cy="3" r="1" fill="#d4b453"/><circle cx="4" cy="20" r="1" fill="#d4b453"/></symbol>
+<symbol id="reward-sparkle" viewBox="0 0 24 24"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7Z" fill="currentColor"/></symbol>
+<symbol id="rank-fire" viewBox="0 0 24 24"><path d="M13 2c2 6-1 6 2 9l3-4c7 9 2 15-6 15C2 22 1 13 7 8c0 5 2 5 3 5 2-4 1-6 3-11Z" fill="currentColor"/><path d="M12 13c3 3 4 6 0 7-4-1-2-4 0-7Z" fill="#ffe38c"/></symbol>
+<symbol id="rank-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3l-5.5 2.9 1-6.2L3 9.6l6.2-.9Z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4Zm5 5 5 6m0-6-5 6"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 6v6h-6M4 18v-6h6M5 7a8 8 0 0 1 13-2l2 3M4 16l2 3a8 8 0 0 0 13-2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h2m4 0h2m-8 3h2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h1m-1 7h1m-1 7h1"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#board">Ir a los puntos</a>
+<header class="topbar"><div class="shell topbar-inner"><div class="brand"><div class="brand-mark"><svg aria-hidden="true"><use href="#star"/></svg></div><div><strong>Aula Digital</strong><small>Primaria Los Insurgentes · 3.º A</small></div></div><div class="top-actions"><button id="soundBtn" type="button" class="btn primary" aria-pressed="false" aria-label="Activar sonido de las celebraciones"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg><span>Activar sonido</span></button><button id="screenBtn" class="btn projector-only" type="button" aria-label="Activar pantalla completa"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg><span class="fullscreen-label">Pantalla completa</span></button><button id="fullBtn" type="button" class="btn" aria-pressed="false" aria-label="Proyectar los puntos en vivo"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg><span class="fullscreen-label">Proyectar en vivo</span></button></div></div></header>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="page-title"><div class="hero-copy"><div class="eyebrow">Club de las estrellas <span class="group-pill" id="grupo">3.º A</span></div><h1>¡Cada punto <span>cuenta!</span></h1><p id="page-title">Aprendemos, participamos y celebramos cada logro.</p><div class="hero-bottom"><p class="date-line" id="fecha"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span></span></p></div></div><div class="hero-art" aria-hidden="true"><span class="orbit"></span><svg class="hero-star"><use href="#star-face"/></svg><svg class="mini-star s1"><use href="#star"/></svg><svg class="mini-star s2"><use href="#star"/></svg><svg class="mini-star s3"><use href="#star"/></svg><span class="art-tag">Pequeños pasos, grandes logros.</span></div></section>
+<section class="summary" aria-label="Resumen de la fecha elegida"><div class="metric"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><div><p>Puntos del grupo</p><strong id="totalPoints">—</strong><small id="summaryDate">Hoy</small></div></div><div class="metric"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><p>Alumnos con puntos</p><strong id="workedCount">—</strong><small id="workedDetail">En esta fecha</small></div></div><div class="metric"><span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><div><p>Asistieron</p><strong id="attendanceCount">—</strong><small id="attendanceDetail">Consultando asistencia</small></div></div></section>
+<section class="toolbar" aria-label="Filtros y tipo de vista"><div class="control"><label for="filtroFecha">Fecha</label><input id="filtroFecha" type="date" aria-label="Fecha de los puntos"><button type="button" id="todayBtn" class="btn">Hoy</button></div><div class="search"><label for="buscador" class="sr-only">Buscar alumno</label><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="buscador" type="search" placeholder="Buscar alumno…" autocomplete="off" spellcheck="false"></div><label class="toggle"><input type="checkbox" id="mostrarTodos">Mostrar también sin puntos</label><div class="view-switch" role="group" aria-label="Vista de los puntos"><button id="cardsBtn" type="button" aria-pressed="true" aria-controls="student-grid"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Tarjetas</button><button id="tableBtn" type="button" aria-pressed="false" aria-controls="table-wrap"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Tabla</button></div></section>
+<div class="status-row"><div class="connection" id="connection"><span class="dot" aria-hidden="true"></span><span id="status" role="status" aria-live="polite">Conectando con el salón…</span></div><div class="status-actions"><label class="toggle"><input id="autoRefresh" type="checkbox" checked>Actualizar cada 10 s</label><button id="refreshBtn" type="button" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar</button><button id="demoBtn" type="button" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Probar efectos</button></div></div>
+<p class="notice" id="notice" role="status" hidden></p>
+<section class="projector" id="projector" aria-labelledby="projector-title" hidden>
+<div class="projector-heading"><div><p class="projector-eyebrow">Club de las estrellas · 3.º A</p><h2 id="projector-title">¡Cada punto <span>cuenta!</span></h2><p class="projector-date" id="projector-date"></p></div><div class="projector-total"><svg aria-hidden="true"><use href="#star"/></svg><div><small>Puntos del grupo · hoy</small><strong id="projector-total">—</strong></div></div></div>
+<div class="projector-viewport" id="projector-viewport"><div class="projector-track" id="projector-track"></div></div>
+<div class="projector-footer"><div class="projector-page-info"><strong id="projector-pages">Preparando el recorrido…</strong><span id="projector-hint">Todos tienen un lugar en el salón.</span></div><div class="projector-controls" role="group" aria-label="Control del recorrido"><button class="btn icon-only" type="button" id="projector-prev" aria-label="Alumnos anteriores"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="btn" type="button" id="projector-pause" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar</span></button><button class="btn icon-only" type="button" id="projector-next" aria-label="Siguientes alumnos"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button><label for="projector-speed">Cambiar cada<select id="projector-speed"><option value="6000">6 s</option><option value="8000" selected>8 s</option><option value="12000">12 s</option><option value="16000">16 s</option></select></label></div></div>
+<div class="projector-progress" aria-hidden="true"><span id="projector-progress"></span></div>
+</section>
+<section id="board" aria-labelledby="boardTitle"><div class="board-heading"><div><span class="historical" id="historical" hidden>Histórico · celebraciones en pausa</span><h2 id="boardTitle">Las estrellas de hoy</h2><p id="boardSubtitle">Cada esfuerzo nos ayuda a crecer.</p></div><p class="board-caption" id="boardCount"></p></div><div class="student-grid" id="student-grid"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><p class="sr-only">Cargando los puntos del grupo.</p></div><div class="table-wrap" id="table-wrap" hidden><table><caption id="table-caption">Puntos de la fecha seleccionada</caption><thead><tr><th scope="col">Fecha</th><th scope="col">Alumno</th><th scope="col">Asistencia</th><th scope="col">Puntos</th><th scope="col">Trabajó</th><th scope="col">Rango</th><th scope="col">Recompensas</th></tr></thead><tbody id="tablaPuntos"></tbody></table></div></section>
+<aside class="recent" id="recent" aria-label="Logros recientes de esta sesión" hidden><span class="recent-title"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Acaban de sumar</span><ul class="recent-items" id="recent-items"></ul></aside>
+<details class="help"><summary>Sonido, rangos y funcionamiento</summary><p>Activa el sonido una vez para escuchar los logros. El tablero consulta los puntos cada 10 segundos mientras está visible. Si se registran varios aumentos entre dos consultas, la celebración muestra la suma de esos aumentos. Al abrir la página se toman los puntos existentes como referencia, sin anunciarlos de nuevo.</p><p>Los puntos, rangos y estrellas corresponden a la fecha elegida. Las celebraciones se activan al consultar <strong>Hoy</strong>. En fechas anteriores puedes revisar los registros con tranquilidad. La opción «Mostrar también sin puntos» incluye a quienes tienen cero; cuando hay asistencia registrada, se muestran los alumnos presentes.</p><p>Los rangos se conservan: Trabajador (10), Avanzado (20), Experto (30), Maestro (40), Gran Maestro (50), Heroico (60), Heroico élite (70), Heroico arcoíris (80) y Gran maestro arcoíris (90). Cada 30 puntos forman una estrella grande y cada 10 restantes una estrella pequeña; desde 70 aparece una galaxia y desde 90, un arcoíris.</p><p><strong>Proyector:</strong> la página abre con tarjetas grandes de todos los alumnos, incluidos quienes tienen cero puntos o no asistieron. Se ordenan por nombre para que el recorrido sea estable. Las páginas se deslizan cada 8 segundos; puedes pausar, usar las flechas o elegir otra velocidad. Durante una celebración el recorrido se detiene y después continúa. «Vista normal» recupera los filtros y la tabla.</p><p>El botón «Probar efectos» utiliza un alumno de ejemplo. Los registros de la hoja no se modifican desde este tablero.</p></details>
+<footer class="footer"><span>Aula Digital · Un salón lleno de posibilidades</span><span id="lastUpdate">Esperando la primera consulta</span></footer>
+</main>
+<div id="celebration-layer" aria-hidden="true"><canvas id="confetti"></canvas><div class="celebration" id="celebration" hidden><span class="cele-demo" id="cele-demo" hidden>PRUEBA</span><svg class="cele-star" aria-hidden="true"><use href="#star-face"/></svg><div class="cele-kicker" id="cele-kicker">¡Un logro más!</div><p class="cele-name" id="cele-name"></p><div class="cele-gain" id="cele-gain"></div><div class="cele-total">Hoy llevas <strong id="cele-total"></strong> puntos</div><p class="cele-rank" id="cele-rank" hidden></p></div></div>
+<p id="cele-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+<noscript><p style="padding:24px;text-align:center">Activa JavaScript para consultar los puntos.</p></noscript>
+<script>
+'use strict';
+/* CONFIGURACIÓN. Solo lectura de la misma hoja; no hay escrituras. */
+const SHEET_ID='1MgrR0DQauHSVhEu8WTjKgfLTMhtDPcSdFAibZKSwbo8';
+const GID_PUNTOS='0',GID_ASISTENCIA='1076394102';
+const GROUP_LABEL='3.º A',SCHOOL_TIME_ZONE='America/Matamoros';
+const REFRESH_MS=10000,REQUEST_TIMEOUT_MS=8000;
+const $=selector=>document.querySelector(selector);
+const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const canonicalName=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const headerKey=value=>canonicalName(value).replace(/[^a-z0-9]/g,'');
+const pad=n=>String(n).padStart(2,'0');
+const numFormat=new Intl.NumberFormat('es-MX',{maximumFractionDigits:2});
+const numberLabel=n=>numFormat.format(n);
+const icon=name=>`<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion:reduce)');
+const dayClock=new Intl.DateTimeFormat('en-CA',{timeZone:SCHOOL_TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'});
+function hoyISO(now=new Date()){
+  const p=Object.fromEntries(dayClock.formatToParts(now).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`;
 }
-
-
-
-function hoyISO(){
-
-  const d =
-  new Date();
-
-
-  return (
-    `${d.getFullYear()}-` +
-    `${String(d.getMonth()+1).padStart(2,"0")}-` +
-    `${String(d.getDate()).padStart(2,"0")}`
-  );
-
+function validDate(y,m,d){
+  y=Number(y);m=Number(m);d=Number(d);if(y<1900||y>2200) return null;
+  const date=new Date(Date.UTC(y,m-1,d));
+  return date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d ? `${y}-${pad(m)}-${pad(d)}` : null;
 }
-
-
-
+function headerToISO(value){
+  const s=String(value??'').trim();let m=s.match(/^(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})(?:[ T]\d{2}:\d{2}(?::\d{2})?)?$/);
+  if(m) return validDate(m[1],m[2],m[3]);
+  m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/);
+  if(m) return validDate(m[3].length===2?'20'+m[3]:m[3],m[2],m[1]);
+  m=s.match(/^Date\((\d{4})\s*,\s*(\d{1,2})\s*,\s*(\d{1,2})(?:\s*,[^)]*)?\)$/i);
+  return m ? validDate(m[1],+m[2]+1,m[3]) : null;
+}
+function dateObject(date){return new Date(date+'T12:00:00Z');}
+function prettyDate(date,short=false){
+  return new Intl.DateTimeFormat('es-MX',{timeZone:'UTC',...(short?{day:'numeric',month:'short'}:{weekday:'long',day:'numeric',month:'long',year:'numeric'})}).format(dateObject(date));
+}
+function timeLabel(date){return new Intl.DateTimeFormat('es-MX',{timeZone:SCHOOL_TIME_ZONE,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(date);}
 function actualizarCabecera(){
-
-  document.getElementById(
-    "fecha"
-  ).innerHTML =
-  `📅 Hoy es: <b>${
-    new Date().toLocaleDateString(
-      'es-MX',
-      {
-        weekday:'long',
-        year:'numeric',
-        month:'long',
-        day:'numeric'
-      }
-    )
-  }</b>`;
-
+  const text=prettyDate(hoyISO());$('#fecha span').textContent=text.charAt(0).toUpperCase()+text.slice(1);$('#grupo').textContent=GROUP_LABEL;
 }
-
-
-
-/* =========================================================
-   RANGOS
-========================================================= */
-
-function obtenerRango(p){
-
-  if(p>=90)
-    return "🌈🔥 Gran maestro arcoiris";
-
-  if(p>=80)
-    return "🌈 Heroico arcoiris";
-
-  if(p>=70)
-    return "🟠🔥 Heroico élite";
-
-  if(p>=60)
-    return "🟡 Heroico";
-
-  if(p>=50)
-    return "🔴 Gran Maestro";
-
-  if(p>=40)
-    return "🟠 Maestro";
-
-  if(p>=30)
-    return "🟣 Experto";
-
-  if(p>=20)
-    return "🔵 Avanzado";
-
-  if(p>=10)
-    return "🟢 Trabajador";
-
-  return "⚪ Sin rango";
-
+function getCell(row,i){const c=row?.c?.[i];return String(c?.f??c?.v??'').trim();}
+function getCellRaw(row,i){return row?.c?.[i]?.v??row?.c?.[i]?.f??'';}
+function headerFromCell(row,i,col){
+  const raw=getCellRaw(row,i),formatted=getCell(row,i);
+  const iso=headerToISO(raw)||headerToISO(formatted);if(iso) return iso;
+  if(typeof raw==='number'&&/yy/i.test(col?.pattern||'')){
+    const d=new Date(Date.UTC(1899,11,30)+raw*86400000);return validDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
+  }
+  return formatted;
 }
-
-
-
-function obtenerRecompensas(p){
-
-  const G =
-  Math.floor(
-    p / 30
-  );
-
-
-  const S =
-  Math.floor(
-    (p % 30) / 10
-  );
-
-
-  let r =
-  "✨";
-
-
-  for(
-    let i=0;
-    i<G;
-    i++
-  ){
-
-    r += "🌟";
-
-  }
-
-
-  for(
-    let i=0;
-    i<S;
-    i++
-  ){
-
-    r += "⭐";
-
-  }
-
-
-  if(p>=70)
-    r += " 🌌";
-
-
-  if(p>=90)
-    r += " 🌈";
-
-
-  return r;
-
+function headerScore(labels){
+  return labels.reduce((s,label)=>s+(headerToISO(label)?3:0)+(/^(nombredelalumno|nombrealumno|nombre|alumno|estudiante)$/.test(headerKey(label))?8:0),0);
 }
-
-
-
-/* =========================================================
-   BUSCADOR / FILTRO
-========================================================= */
-
-function filtrarTabla(){
-
-  const f =
-  document.getElementById(
-    "filtroFecha"
-  ).value;
-
-
-  const n =
-  (
-    document.getElementById(
-      "buscador"
-    ).value || ""
-  )
-  .toLowerCase()
-  .trim();
-
-
-  document
-  .querySelectorAll(
-    "#tablaPuntos tr"
-  )
-  .forEach(
-    tr => {
-
-      const F =
-      tr.cells[0]?.innerText ||
-      "";
-
-
-      const N =
-      (
-        tr.cells[1]?.innerText ||
-        ""
-      )
-      .toLowerCase();
-
-
-      tr.style.display =
-      (
-        (!f || F===f) &&
-        (!n || N.includes(n))
-      )
-      ? ""
-      : "none";
-
-    }
-  );
-
-}
-
-
-
-/* =========================================================
-   FECHAS
-========================================================= */
-
-function headerToISO(h){
-
-  if(!h)
-    return null;
-
-
-  h =
-  String(h).trim();
-
-
-
-  /* YYYY-MM-DD */
-
-  let m =
-  h.match(
-    /^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/
-  );
-
-
-  if(m){
-
-    const [
-      _,
-      Y,
-      M,
-      D
-    ] = m;
-
-
-    return (
-      `${Y}-` +
-      `${String(M).padStart(2,'0')}-` +
-      `${String(D).padStart(2,'0')}`
-    );
-
-  }
-
-
-
-  /* DD-MM-YYYY */
-
-  m =
-  h.match(
-    /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/
-  );
-
-
-  if(m){
-
-    let [
-      _,
-      D,
-      M,
-      Y
-    ] = m;
-
-
-    if(
-      Y.length === 2
-    ){
-
-      Y =
-      `20${Y}`;
-
-    }
-
-
-    return (
-      `${Y}-` +
-      `${String(M).padStart(2,'0')}-` +
-      `${String(D).padStart(2,'0')}`
-    );
-
-  }
-
-
-  return null;
-
-}
-
-
-
-/* =========================================================
-   CELDAS GVIZ
-========================================================= */
-
-function getCell(
-  row,
-  idx
-){
-
-  const c =
-  row.c?.[idx];
-
-
-  return c
-  ? (
-      c.f ??
-      (
-        typeof c.v === "string"
-        ? c.v
-        : String(
-            c.v ?? ""
-          )
-      )
-    )
-    .toString()
-    .trim()
-
-  : "";
-
-}
-
-
-
-function getCellRaw(
-  row,
-  idx
-){
-
-  const c =
-  row.c?.[idx];
-
-
-  return c
-  ? c.v
-  : null;
-
-}
-
-
-
-/* =========================================================
-   DETECTAR ENCABEZADOS
-========================================================= */
-
-function detectHeaderRow(data){
-
-  const rows =
-  data.table?.rows ||
-  [];
-
-
-  const cols =
-  data.table?.cols ||
-  [];
-
-
-  if(
-    !rows.length
-  ){
-
-    return {
-      headerRowIdx:-1,
-      labelsFrom:"cols"
-    };
-
-  }
-
-
-
-  const colLabels =
-  cols.map(
-    c =>
-    (
-      c.label ||
-      ""
-    )
-    .trim()
-  );
-
-
-  const hasAnyLabel =
-  colLabels.some(
-    l => l
-  );
-
-
-
-  const r0 =
-  rows[0];
-
-
-  const c0 =
-  (
-    getCell(
-      r0,
-      0
-    ) || ""
-  )
-  .toLowerCase();
-
-
-  let fechaCount =
-  0;
-
-
-
-  for(
-    let i=0;
-    i<cols.length;
-    i++
-  ){
-
-    const v =
-    getCell(
-      r0,
-      i
-    );
-
-
-    const raw =
-    getCellRaw(
-      r0,
-      i
-    );
-
-
-    const iso =
-    headerToISO(v)
-    ||
-    (
-      typeof raw === "number"
-      &&
-      (
-        data.table.cols[i]?.pattern ||
-        ""
-      )
-      .includes("yyyy")
-      ? getCell(
-          r0,
-          i
-        )
-      : null
-    )
-    ||
-    (
-      typeof raw === "string"
-      &&
-      raw.startsWith(
-        "Date("
-      )
-      ? getCell(
-          r0,
-          i
-        )
-      : null
-    );
-
-
-    if(iso)
-      fechaCount++;
-
-  }
-
-
-
-  const r0IsHeader =
-  c0.includes(
-    "nombre"
-  )
-  ||
-  fechaCount >= 2;
-
-
-  if(
-    r0IsHeader
-  ){
-
-    return {
-      headerRowIdx:0,
-      labelsFrom:"row"
-    };
-
-  }
-
-
-
-  if(
-    hasAnyLabel
-  ){
-
-    return {
-      headerRowIdx:-1,
-      labelsFrom:"cols"
-    };
-
-  }
-
-
-
-  if(
-    rows.length > 1
-  ){
-
-    const r1 =
-    rows[1];
-
-
-    const c1 =
-    (
-      getCell(
-        r1,
-        0
-      ) || ""
-    )
-    .toLowerCase();
-
-
-    let f1 =
-    0;
-
-
-    for(
-      let i=0;
-      i<cols.length;
-      i++
-    ){
-
-      const v =
-      getCell(
-        r1,
-        i
-      );
-
-
-      const raw =
-      getCellRaw(
-        r1,
-        i
-      );
-
-
-      const iso =
-      headerToISO(v)
-      ||
-      (
-        typeof raw === "number"
-        &&
-        (
-          data.table.cols[i]?.pattern ||
-          ""
-        )
-        .includes("yyyy")
-        ? getCell(
-            r1,
-            i
-          )
-        : null
-      )
-      ||
-      (
-        typeof raw === "string"
-        &&
-        raw.startsWith(
-          "Date("
-        )
-        ? getCell(
-            r1,
-            i
-          )
-        : null
-      );
-
-
-      if(iso)
-        f1++;
-
-    }
-
-
-    if(
-      c1.includes(
-        "nombre"
-      )
-      ||
-      f1 >= 2
-    ){
-
-      return {
-        headerRowIdx:1,
-        labelsFrom:"row"
-      };
-
-    }
-
-  }
-
-
-
-  return {
-    headerRowIdx:-1,
-    labelsFrom:"cols"
-  };
-
-}
-
-
-
-/* =========================================================
-   DETECTAR ESTRUCTURA
-========================================================= */
-
 function detectarEstructura(data){
-
-  const rows =
-  data.table?.rows ||
-  [];
-
-
-  const cols =
-  data.table?.cols ||
-  [];
-
-
-  const {
-    headerRowIdx,
-    labelsFrom
-  } =
-  detectHeaderRow(
-    data
-  );
-
-
-  let labels =
-  [];
-
-
-  let dataStart =
-  0;
-
-
-
-  if(
-    labelsFrom === "row"
-    &&
-    headerRowIdx >= 0
-  ){
-
-    labels =
-    cols.map(
-      (_,i) =>
-      getCell(
-        rows[headerRowIdx],
-        i
-      )
-    );
-
-
-    dataStart =
-    headerRowIdx + 1;
-
+  const table=data?.table;if(!table||!Array.isArray(table.cols)||!Array.isArray(table.rows)) throw new Error('Respuesta de hoja no válida.');
+  let labels=table.cols.map(c=>String(c.label||'').trim()),dataStart=0;
+  let score=headerScore(labels);
+  // También admite exportaciones que traen los encabezados en una fila.
+  if(!labels.some(headerToISO)||!labels.some(h=>/^(nombredelalumno|nombrealumno|nombre|alumno|estudiante)$/.test(headerKey(h)))){
+    table.rows.slice(0,4).forEach((r,index)=>{
+      const candidate=table.cols.map((c,i)=>headerFromCell(r,i,c)),value=headerScore(candidate);
+      if(value>score){labels=candidate;score=value;dataStart=index+1;}
+    });
   }
-  else{
-
-    labels =
-    cols.map(
-      c =>
-      (
-        c.label ||
-        ""
-      )
-      .toString()
-      .trim()
-    );
-
-
-    dataStart =
-    0;
-
-  }
-
-
-
-  let idxNombre =
-  labels.findIndex(
-    h =>
-    /^nombre del alumno$/i.test(
-      h || ""
-    )
-  );
-
-
-  if(
-    idxNombre === -1
-  ){
-
-    idxNombre =
-    labels.findIndex(
-      h =>
-      /(^|\s)(nombre|alumno|estudiante)(\s|$)/i.test(
-        h || ""
-      )
-    );
-
-  }
-
-
-  if(
-    idxNombre === -1
-  ){
-
-    idxNombre =
-    0;
-
-  }
-
-
-
-  const dateCols =
-  [];
-
-
-  for(
-    let i=0;
-    i<cols.length;
-    i++
-  ){
-
-    let iso =
-    headerToISO(
-      labels[i] ||
-      ""
-    );
-
-
-    if(
-      !iso
-      &&
-      labelsFrom === "row"
-      &&
-      headerRowIdx >= 0
-    ){
-
-      const vHead =
-      getCell(
-        rows[headerRowIdx],
-        i
-      );
-
-
-      const rawHead =
-      getCellRaw(
-        rows[headerRowIdx],
-        i
-      );
-
-
-      iso =
-      headerToISO(
-        vHead
-      );
-
-
-      if(!iso){
-
-        const pat =
-        (
-          data.table.cols[i]?.pattern ||
-          ""
-        );
-
-
-        if(
-          typeof rawHead === "number"
-          &&
-          pat.includes("yyyy")
-        ){
-
-          iso =
-          getCell(
-            rows[headerRowIdx],
-            i
-          );
-
-        }
-
-
-        if(
-          typeof rawHead === "string"
-          &&
-          rawHead.startsWith(
-            "Date("
-          )
-        ){
-
-          const f =
-          getCell(
-            rows[headerRowIdx],
-            i
-          );
-
-
-          iso =
-          headerToISO(f)
-          ||
-          f;
-
-        }
-
-      }
-
-    }
-
-
-    if(iso){
-
-      dateCols.push({
-        i,
-        iso
-      });
-
-    }
-
-  }
-
-
-
-  return {
-
-    idxNombre,
-
-    dateCols,
-
-    dataStart
-
-  };
-
+  const idxNombre=labels.findIndex(h=>/^(nombredelalumno|nombrealumno|nombre|alumno|estudiante)$/.test(headerKey(h)));
+  const idxID=labels.findIndex(h=>/^(id|idescolar|idalumno|matricula)$/.test(headerKey(h)));
+  const dateCols=[],seen=new Set();
+  labels.forEach((h,i)=>{const iso=headerToISO(h);if(iso&&!seen.has(iso)){dateCols.push({i,iso});seen.add(iso);}});
+  if(idxNombre<0) throw new Error('No se encontró el encabezado Nombre del alumno.');
+  if(!dateCols.length) throw new Error('No se encontraron columnas con fechas válidas.');
+  return {idxNombre,idxID,dateCols,dataStart};
 }
-
-
-
-/* =========================================================
-   ESTADO
-========================================================= */
-
-let STATE = {
-
-  rows:[],
-
-  idxNombre:0,
-
-  dateCols:[],
-
-  activeDate:null
-
-};
-
-
-
-/*
-   asistencia[fechaISO] =
-   Set(nombreNormalizado)
-*/
-
-let ASISTENCIA_MAP =
-{};
-
-
-
-function canonicalName(name){
-
-  return String(
-    name || ""
-  )
-  .toLowerCase()
-  .normalize("NFD")
-  .replace(
-    /[\u0300-\u036f]/g,
-    ""
-  )
-  .replace(
-    /\s+/g,
-    " "
-  )
-  .trim();
-
+function parseMatrix(data){
+  if(data?.status&&data.status!=='ok') throw new Error('Google Sheets no pudo entregar los datos.');
+  const det=detectarEstructura(data);
+  const rows=data.table.rows.slice(det.dataStart).filter(r=>{const name=getCell(r,det.idxNombre);return name&&!/^(total|totales|total del grupo)$/i.test(name);});
+  const nameCounts=new Map(),idCounts=new Map();
+  for(const row of rows){const name=canonicalName(getCell(row,det.idxNombre));nameCounts.set(name,(nameCounts.get(name)||0)+1);const id=det.idxID>=0?canonicalName(getCell(row,det.idxID)):'';if(id)idCounts.set(id,(idCounts.get(id)||0)+1);}
+  const students=rows.map((row,index)=>{
+    const nombre=getCell(row,det.idxNombre),canon=canonicalName(nombre),id=det.idxID>=0?canonicalName(getCell(row,det.idxID)):'';
+    const identified=id&&idCounts.get(id)===1;
+    return {nombre,canon,id,key:identified?'id:'+id:nameCounts.get(canon)===1?'name:'+canon:'duplicate:'+canon+':'+index,trackable:Boolean(identified||nameCounts.get(canon)===1),row};
+  });
+  const byName=new Map(),byId=new Map();
+  for(const s of students){if(nameCounts.get(s.canon)===1)byName.set(s.canon,s);if(s.id&&idCounts.get(s.id)===1)byId.set(s.id,s);}
+  return {...det,rows,students,byName,byId,dateMap:new Map(det.dateCols.map(x=>[x.iso,x.i])),nameCounts};
 }
-
-
-
-/* =========================================================
-   MAPA DE ASISTENCIA
-========================================================= */
-
-function buildAsistenciaMap(data){
-
-  const rows =
-  data.table?.rows ||
-  [];
-
-
-  const det =
-  detectarEstructura(
-    data
-  );
-
-
-  const map =
-  {};
-
-
-  for(
-    const dc of
-    det.dateCols
-  ){
-
-    const fechaISO =
-    dc.iso;
-
-
-    const presentes =
-    new Set();
-
-
-    for(
-      let rIndex=
-      det.dataStart;
-
-      rIndex<
-      rows.length;
-
-      rIndex++
-    ){
-
-      const r =
-      rows[rIndex];
-
-
-      const nombre =
-      getCell(
-        r,
-        det.idxNombre
-      )
-      ||
-      "";
-
-
-      if(
-        !nombre
-      )
-        continue;
-
-
-      const c =
-      r.c?.[
-        dc.i
-      ];
-
-
-      const raw =
-      c
-      ? (
-          c.v ??
-          c.f ??
-          ""
-        )
-      : "";
-
-
-      const s =
-      String(
-        raw
-      )
-      .trim();
-
-
-      const num =
-      parseInt(
-        s.replace(
-          /[^\d-]/g,
-          ""
-        ),
-        10
-      );
-
-
-      const esUno =
-      (
-        !Number.isNaN(num)
-        &&
-        num === 1
-      )
-      ||
-      s === "1";
-
-
-      if(
-        esUno
-      ){
-
-        presentes.add(
-          canonicalName(
-            nombre
-          )
-        );
-
-      }
-
-    }
-
-
-    map[
-      fechaISO
-    ] =
-    presentes;
-
-  }
-
-
-  return map;
-
+function parsePoints(value){
+  if(value===null||value===undefined||String(value).trim()==='')return 0;
+  if(typeof value==='number')return Number.isFinite(value)?value:null;
+  let s=String(value).trim().replace(/−/g,'-').replace(/\s*(puntos?|pts?\.?)\s*$/i,'').replace(/\s/g,'');
+  // Lee el valor numérico completo; no concatena los dígitos de textos extra.
+  if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');
+  else if(/^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^[+-]?\d+,\d{1,2}$/.test(s))s=s.replace(',','.');
+  return /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)&&Number.isFinite(Number(s))?Number(s):null;
 }
-
-
-
-/* =========================================================
-   FECHA ACTIVA
-========================================================= */
-
-function elegirFechaActiva(){
-
-  const input =
-  document.getElementById(
-    "filtroFecha"
-  );
-
-
-  const want =
-  input.value;
-
-
-  const hit =
-  STATE.dateCols.find(
-    dc =>
-    dc.iso === want
-  );
-
-
-  if(hit){
-
-    STATE.activeDate =
-    want;
-
-    return;
-
-  }
-
-
-
-  if(
-    STATE.dateCols.length
-  ){
-
-    const latest =
-    STATE.dateCols
-    .map(
-      dc =>
-      dc.iso
-    )
-    .sort()
-    .at(-1);
-
-
-    STATE.activeDate =
-    latest;
-
-
-    input.value =
-    latest;
-
-
-    return;
-
-  }
-
-
-
-  STATE.activeDate =
-  "";
-
-
-  input.value =
-  "";
-
+function attendanceMark(value){
+  const s=canonicalName(value),compact=s.replace(/\s/g,'');if(!s)return 'absent';
+  if(typeof value==='number'&&Number.isFinite(value))return value>0?'present':'absent';
+  if(/^[+-]?\d+(?:\.\d+)?$/.test(s))return +s>0?'present':'absent';
+  if(/^1\(100%?\)$/.test(compact)||['x','✓','✔','p','presente','si','s','ok','true','asistio'].includes(s))return 'present';
+  if(/^0\(0%?\)$/.test(compact)||['f','a','n','no','false','falta','ausente','inasistencia','no asistio','✗','✘','×','❌'].includes(s))return 'absent';
+  return 'unknown';
 }
-
-
-
-/* =========================================================
-   RENDER
-========================================================= */
-
-function render(){
-
-  const tbody =
-  document.getElementById(
-    "tablaPuntos"
-  );
-
-
-  tbody.innerHTML =
-  "";
-
-
-
-  if(
-    !STATE.rows.length
-  ){
-
-    tbody.innerHTML =
-    `<tr>
-       <td colspan="7">
-         No hay datos
-       </td>
-     </tr>`;
-
-    return;
-
-  }
-
-
-
-  elegirFechaActiva();
-
-
-
-  if(
-    !STATE.activeDate
-  ){
-
-    tbody.innerHTML =
-    `<tr>
-       <td colspan="7">
-         No hay columnas de fecha (YYYY-MM-DD)
-       </td>
-     </tr>`;
-
-    return;
-
-  }
-
-
-
-  const target =
-  STATE.dateCols.find(
-    dc =>
-    dc.iso ===
-    STATE.activeDate
-  );
-
-
-  if(
-    !target
-  ){
-
-    tbody.innerHTML =
-    `<tr>
-       <td colspan="7">
-         No se encontró la fecha seleccionada
-       </td>
-     </tr>`;
-
-    return;
-
-  }
-
-
-
-  const idxFechaCol =
-  target.i;
-
-
-
-  const showAll =
-  document.getElementById(
-    "mostrarTodos"
-  )?.checked;
-
-
-
-  const presentesSet =
-  ASISTENCIA_MAP[
-    STATE.activeDate
-  ]
-  ||
-  null;
-
-
-
-  const items =
-  [];
-
-
-  let totalAsisten =
-  0;
-
-
-  let totalTrabajan =
-  0;
-
-
-
-  for(
-    const r of
-    STATE.rows
-  ){
-
-    const nombre =
-    getCell(
-      r,
-      STATE.idxNombre
-    )
-    ||
-    "Alumno";
-
-
-    if(
-      !nombre
-    )
-      continue;
-
-
-    const canon =
-    canonicalName(
-      nombre
-    );
-
-
-
-    /*
-      Si existe información de asistencia,
-      solo muestra a quienes asistieron.
-    */
-
-    const attended =
-    !presentesSet
-    ||
-    presentesSet.has(
-      canon
-    );
-
-
-    if(
-      !attended
-    )
-      continue;
-
-
-
-    let puntos =
-    parseInt(
-      String(
-        getCell(
-          r,
-          idxFechaCol
-        )
-      )
-      .replace(
-        /[^\d-]/g,
-        ""
-      ),
-      10
-    );
-
-
-    if(
-      Number.isNaN(
-        puntos
-      )
-    ){
-
-      puntos =
-      0;
-
-    }
-
-
-
-    /*
-      Normalmente solo muestra
-      alumnos con puntos.
-
-      Si se activa "Mostrar todos",
-      también aparecen los de 0 puntos.
-    */
-
-    if(
-      puntos > 0
-      ||
-      showAll
-    ){
-
-      items.push({
-
-        nombre,
-
-        puntos,
-
-        attended
-
-      });
-
-
-      totalAsisten++;
-
-
-      if(
-        puntos > 0
-      ){
-
-        totalTrabajan++;
-
-      }
-
-    }
-
-  }
-
-
-
-  /*
-    Orden:
-    más puntos primero.
-    Si empatan, por nombre.
-  */
-
-  items.sort(
-    (a,b) =>
-    b.puntos -
-    a.puntos
-    ||
-    a.nombre.localeCompare(
-      b.nombre
-    )
-  );
-
-
-
-  if(
-    !items.length
-  ){
-
-    tbody.innerHTML =
-    `<tr>
-       <td colspan="7">
-         No hay alumnos con asistencia/puntos para ${STATE.activeDate}
-       </td>
-     </tr>`;
-
-
-    setStatus(
-      `Sin registros para ${STATE.activeDate}.`
-    );
-
-
-    return;
-
-  }
-
-
-
-  for(
-    const {
-      nombre,
-      puntos,
-      attended
-    }
-    of items
-  ){
-
-    const txtAsistencia =
-    attended
-    ? "✅ Sí"
-    : "❌ No";
-
-
-    const txtTrabajo =
-    puntos > 0
-    ? "✅ Sí"
-    : "❌ No";
-
-
-    tbody.insertAdjacentHTML(
-      "beforeend",
-      `
-        <tr>
-
-          <td>
-            ${STATE.activeDate}
-          </td>
-
-          <td>
-            ${nombre}
-          </td>
-
-          <td>
-            ${txtAsistencia}
-          </td>
-
-          <td>
-            ${puntos}
-          </td>
-
-          <td>
-            ${txtTrabajo}
-          </td>
-
-          <td>
-            ${obtenerRango(puntos)}
-          </td>
-
-          <td>
-            ${obtenerRecompensas(puntos)}
-          </td>
-
-        </tr>
-      `
-    );
-
-  }
-
-
-
-  setStatus(
-    `3.º A — Asistieron ${totalAsisten} alumnos. De ellos, ${totalTrabajan} trabajaron (tienen puntos > 0).`
-  );
-
-
-  filtrarTabla();
-
+function attendanceForDate(date){
+  const matrix=STATE.attendance;if(!matrix)return {available:false,index:-1,matrix:null};
+  const index=matrix.dateMap.get(date);
+  const available=index!==undefined&&matrix.students.some(s=>String(getCellRaw(s.row,index)).trim()!=='');
+  return {available,index,matrix};
 }
-
-
-
-/* =========================================================
-   CSV → FORMATO SIMILAR A GVIZ
-========================================================= */
-
+function studentAttendance(student,info){
+  if(!info.available)return 'unknown';
+  let found=null;
+  if(student.id&&info.matrix.idxID>=0)found=info.matrix.byId.get(student.id);
+  else if(STATE.points?.nameCounts.get(student.canon)===1)found=info.matrix.byName.get(student.canon);
+  return found?attendanceMark(getCellRaw(found.row,info.index)):'unknown';
+}
+function itemsForDate(date){
+  if(!STATE.points)return [];
+  const index=STATE.points.dateMap.get(date),attendance=attendanceForDate(date);
+  return STATE.points.students.map(s=>({...s,puntos:index===undefined?0:parsePoints(getCellRaw(s.row,index)),attendance:studentAttendance(s,attendance)}));
+}
+/* Peticiones independientes: no comparten google.visualization.setResponse. */
+let callbackSequence=0;
+function fetchGVizJSONP(gid){
+  return new Promise((resolve,reject)=>{
+    const callback='__points_'+Date.now()+'_'+(++callbackSequence),script=document.createElement('script');let settled=false;
+    const timer=setTimeout(()=>finish(new Error('La hoja tardó demasiado en responder.')),REQUEST_TIMEOUT_MS);
+    function finish(error,data){
+      if(settled)return;settled=true;clearTimeout(timer);script.remove();
+      if(error){window[callback]=()=>{};setTimeout(()=>delete window[callback],60000);reject(error);}
+      else{delete window[callback];resolve(data);}
+    }
+    window[callback]=data=>{if(data?.status==='error')finish(new Error('Google Sheets no está disponible.'));else finish(null,data);};
+    script.onerror=()=>finish(new Error('No se pudo consultar la hoja.'));
+    script.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${encodeURIComponent(gid)}&headers=1&tqx=out:json;responseHandler:${callback}&tq=select%20*&ts=${Date.now()}`;
+    script.async=true;document.head.appendChild(script);
+  });
+}
 function parseCSVtoGVizLike(csv){
-
-  const rows =
-  csv
-  .split(
-    /\r?\n/
-  )
-  .filter(
-    Boolean
-  )
-  .map(
-    r => {
-
-      const out =
-      [];
-
-
-      let cur =
-      "";
-
-
-      let q =
-      false;
-
-
-      for(
-        let i=0;
-        i<r.length;
-        i++
-      ){
-
-        const ch =
-        r[i];
-
-
-        const nx =
-        r[i+1];
-
-
-        if(
-          ch === '"'
-          &&
-          nx === '"'
-        ){
-
-          cur += '"';
-
-          i++;
-
-          continue;
-
-        }
-
-
-        if(
-          ch === '"'
-        ){
-
-          q =
-          !q;
-
-          continue;
-
-        }
-
-
-        if(
-          ch === ','
-          &&
-          !q
-        ){
-
-          out.push(
-            cur
-          );
-
-
-          cur =
-          "";
-
-
-          continue;
-
-        }
-
-
-        cur += ch;
-
-      }
-
-
-      out.push(
-        cur
-      );
-
-
-      return out;
-
-    }
-  );
-
-
-
-  if(
-    !rows.length
-  ){
-
-    return {
-
-      table:{
-        cols:[],
-        rows:[]
-      }
-
-    };
-
+  if(/^\s*(?:<!doctype html|<html)/i.test(csv))throw new Error('Se recibió una página de acceso en lugar de datos.');
+  const rows=[];let row=[],field='',quoted=false;csv=String(csv).replace(/^\uFEFF/,'');
+  for(let i=0;i<csv.length;i++){
+    const c=csv[i];
+    if(quoted){if(c==='"'&&csv[i+1]==='"'){field+='"';i++;}else if(c==='"')quoted=false;else field+=c;}
+    else if(c==='"')quoted=true;
+    else if(c===','){row.push(field);field='';}
+    else if(c==='\n'||c==='\r'){
+      if(c==='\r'&&csv[i+1]==='\n')i++;
+      row.push(field);if(row.some(v=>v.trim()!==''))rows.push(row);row=[];field='';
+    }else field+=c;
   }
-
-
-
-  const cols =
-  rows[0];
-
-
-
-  const data =
-  rows
-  .slice(1)
-  .map(
-    r => ({
-
-      c:
-      cols.map(
-        (_,i) => ({
-
-          v:
-          r[i] ?? ""
-
-        })
-      )
-
-    })
-  );
-
-
-
-  return {
-
-    table:{
-
-      cols:
-      cols.map(
-        h => ({
-          label:h
-        })
-      ),
-
-      rows:
-      data
-
-    }
-
-  };
-
+  if(quoted)throw new Error('El CSV quedó incompleto.');
+  if(field!==''||row.length){row.push(field);rows.push(row);}
+  const labels=rows.shift()||[];
+  return {table:{cols:labels.map(label=>({label})),rows:rows.map(r=>({c:labels.map((_,i)=>({v:r[i]??''}))}))}};
 }
-
-
-
-/* =========================================================
-   GVIZ JSONP — PUNTOS
-========================================================= */
-
-function fetchGVizJSONP_Puntos(){
-
-  return new Promise(
-    (resolve,reject) => {
-
-      const tq =
-      encodeURIComponent(
-        'select *'
-      );
-
-
-      const url =
-      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${GID_PUNTOS}&tqx=out:json&tq=${tq}`;
-
-
-
-      window.google =
-      window.google ||
-      {};
-
-
-      window.google.visualization =
-      window.google.visualization ||
-      {};
-
-
-      const old =
-      window.google.visualization.Query?.setResponse;
-
-
-
-      window.google.visualization.Query =
-      window.google.visualization.Query ||
-      {};
-
-
-
-      window.google.visualization.Query.setResponse =
-      function(obj){
-
-        try{
-
-          if(
-            obj.status
-            &&
-            obj.status.toLowerCase() !==
-            'ok'
-          ){
-
-            const e =
-            obj.errors?.[0]?.detailed_message
-            ||
-            obj.errors?.[0]?.message
-            ||
-            obj.status;
-
-
-            reject(
-              new Error(
-                "GViz error (Puntos): " +
-                e
-              )
-            );
-
-          }
-          else{
-
-            resolve(
-              obj
-            );
-
-          }
-
-        }
-        finally{
-
-          if(old){
-
-            window.google.visualization.Query.setResponse =
-            old;
-
-          }
-
-        }
-
-      };
-
-
-
-      const s =
-      document.createElement(
-        "script"
-      );
-
-
-      s.src =
-      url;
-
-
-      s.async =
-      true;
-
-
-      s.onerror =
-      () => {
-
-        if(old){
-
-          window.google.visualization.Query.setResponse =
-          old;
-
-        }
-
-
-        reject(
-          new Error(
-            "GViz JSONP Puntos onerror (¿permisos?)"
-          )
-        );
-
-      };
-
-
-      document.head.appendChild(
-        s
-      );
-
-
-      setTimeout(
-        () => {
-
-          if(
-            window.google.visualization.Query.setResponse ===
-            old
-          )
-            return;
-
-
-          window.google.visualization.Query.setResponse =
-          old;
-
-
-          reject(
-            new Error(
-              "GViz JSONP Puntos timeout"
-            )
-          );
-
-        },
-        8000
-      );
-
-    }
-  );
-
-}
-
-
-
-/* =========================================================
-   GVIZ JSONP — ASISTENCIA
-========================================================= */
-
-function fetchGVizJSONP_Asistencia(){
-
-  return new Promise(
-    (resolve,reject) => {
-
-      const tq =
-      encodeURIComponent(
-        'select *'
-      );
-
-
-      /*
-        Se mantiene la lectura por nombre de pestaña
-        igual que en tu código anterior.
-      */
-
-      const url =
-      `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_ASIST)}&headers=1&tqx=out:json&tq=${tq}`;
-
-
-
-      window.google =
-      window.google ||
-      {};
-
-
-      window.google.visualization =
-      window.google.visualization ||
-      {};
-
-
-      const old =
-      window.google.visualization.Query?.setResponse;
-
-
-
-      window.google.visualization.Query =
-      window.google.visualization.Query ||
-      {};
-
-
-
-      window.google.visualization.Query.setResponse =
-      function(obj){
-
-        try{
-
-          if(
-            obj.status
-            &&
-            obj.status.toLowerCase() !==
-            'ok'
-          ){
-
-            const e =
-            obj.errors?.[0]?.detailed_message
-            ||
-            obj.errors?.[0]?.message
-            ||
-            obj.status;
-
-
-            reject(
-              new Error(
-                "GViz error (Asistencia): " +
-                e
-              )
-            );
-
-          }
-          else{
-
-            resolve(
-              obj
-            );
-
-          }
-
-        }
-        finally{
-
-          if(old){
-
-            window.google.visualization.Query.setResponse =
-            old;
-
-          }
-
-        }
-
-      };
-
-
-
-      const s =
-      document.createElement(
-        "script"
-      );
-
-
-      s.src =
-      url;
-
-
-      s.async =
-      true;
-
-
-      s.onerror =
-      () => {
-
-        if(old){
-
-          window.google.visualization.Query.setResponse =
-          old;
-
-        }
-
-
-        reject(
-          new Error(
-            "GViz JSONP Asistencia onerror (¿permisos?)"
-          )
-        );
-
-      };
-
-
-      document.head.appendChild(
-        s
-      );
-
-
-      setTimeout(
-        () => {
-
-          if(
-            window.google.visualization.Query.setResponse ===
-            old
-          )
-            return;
-
-
-          window.google.visualization.Query.setResponse =
-          old;
-
-
-          reject(
-            new Error(
-              "GViz JSONP Asistencia timeout"
-            )
-          );
-
-        },
-        8000
-      );
-
-    }
-  );
-
-}
-
-
-
-/* =========================================================
-   CSV FALLBACK — PUNTOS
-========================================================= */
-
-async function fetchCSV_Puntos(){
-
-  const url =
-  `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID_PUNTOS}`;
-
-
-  const r =
-  await fetch(
-    url,
-    {
-      mode:'cors'
-    }
-  );
-
-
-  if(
-    !r.ok
-  ){
-
-    throw new Error(
-      "CSV Puntos HTTP " +
-      r.status
-    );
-
-  }
-
-
-  return parseCSVtoGVizLike(
-    await r.text()
-  );
-
-}
-
-
-
-/* =========================================================
-   PUBLICAR CSV FALLBACK — PUNTOS
-========================================================= */
-
-async function fetchPubCSV_Puntos(){
-
-  const url =
-  `https://docs.google.com/spreadsheets/d/${SHEET_ID}/pub?gid=${GID_PUNTOS}&single=true&output=csv`;
-
-
-  const r =
-  await fetch(
-    url,
-    {
-      mode:'cors'
-    }
-  );
-
-
-  if(
-    !r.ok
-  ){
-
-    throw new Error(
-      "PUB CSV Puntos HTTP " +
-      r.status
-    );
-
-  }
-
-
-  return parseCSVtoGVizLike(
-    await r.text()
-  );
-
-}
-
-
-
-/* =========================================================
-   CARGAR TODO
-========================================================= */
-
-async function cargar(){
-
-  actualizarCabecera();
-
-
-  document.getElementById(
-    "filtroFecha"
-  ).value =
-  hoyISO();
-
-
-  const tbody =
-  document.getElementById(
-    "tablaPuntos"
-  );
-
-
-  tbody.innerHTML =
-  `<tr>
-     <td colspan="7">
-       Cargando…
-     </td>
-   </tr>`;
-
-
-  setStatus(
-    "Cargando datos de puntos y asistencia de 3.º A…"
-  );
-
-
-
+async function fetchCSV(gid,published=false){
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),REQUEST_TIMEOUT_MS);
   try{
-
-    /* =====================================================
-       PUNTOS
-    ===================================================== */
-
-    let dataPuntos;
-
-
-    try{
-
-      dataPuntos =
-      await fetchGVizJSONP_Puntos();
-
-
-      setStatus(
-        "Puntos cargados vía GViz (JSONP)…"
-      );
-
-    }
-    catch(e1){
-
-      console.warn(
-        "GViz JSONP Puntos falló → CSV export",
-        e1
-      );
-
-
-      try{
-
-        dataPuntos =
-        await fetchCSV_Puntos();
-
-
-        setStatus(
-          "Puntos cargados vía CSV (export)"
-        );
-
-      }
-      catch(e2){
-
-        console.warn(
-          "CSV export Puntos falló → CSV publicar",
-          e2
-        );
-
-
-        dataPuntos =
-        await fetchPubCSV_Puntos();
-
-
-        setStatus(
-          "Puntos cargados vía CSV (Publicar en la web)"
-        );
-
-      }
-
-    }
-
-
-
-    const detP =
-    detectarEstructura(
-      dataPuntos
-    );
-
-
-    const allRows =
-    dataPuntos.table?.rows ||
-    [];
-
-
-    STATE.rows =
-    (
-      detP.dataStart > 0
-    )
-    ? allRows.slice(
-        detP.dataStart
-      )
-    : allRows;
-
-
-    STATE.idxNombre =
-    detP.idxNombre;
-
-
-    STATE.dateCols =
-    detP.dateCols;
-
-
-
-    if(
-      !STATE.rows.length
-    ){
-
-      setStatus(
-        "Sin filas en la hoja de puntos de 3.º A."
-      );
-
-
-      tbody.innerHTML =
-      `<tr>
-         <td colspan="7">
-           Sin filas
-         </td>
-       </tr>`;
-
-
-      return;
-
-    }
-
-
-
-    if(
-      !STATE.dateCols.length
-    ){
-
-      setStatus(
-        "No hay encabezados de fecha válidos en Puntos. Usa 2026-08-28 o 28/08/2026 en la fila de encabezado."
-      );
-
-    }
-
-
-
-    /* =====================================================
-       ASISTENCIA
-    ===================================================== */
-
-    try{
-
-      const dataAsis =
-      await fetchGVizJSONP_Asistencia();
-
-
-      ASISTENCIA_MAP =
-      buildAsistenciaMap(
-        dataAsis
-      );
-
-
-      setStatus(
-        "Puntos y asistencia de 3.º A cargados correctamente."
-      );
-
-    }
-    catch(eAsis){
-
-      console.warn(
-        "No se pudo cargar Asistencia",
-        eAsis
-      );
-
-
-      ASISTENCIA_MAP =
-      {};
-
-
-      setStatus(
-        "Puntos cargados, pero no se pudo cargar Asistencia (revisa permisos o nombre de hoja)."
-      );
-
-    }
-
-
-
-    render();
-
-  }
-  catch(err){
-
-    console.error(
-      err
-    );
-
-
-    setStatus(
-      "Error al cargar (permisos/gid). Comparte como 'Cualquiera con el enlace → Lector' o usa 'Publicar en la web'."
-    );
-
-
-    tbody.innerHTML =
-    `<tr>
-       <td colspan="7">
-         Error de carga. Revisa permisos y gid.
-       </td>
-     </tr>`;
-
-  }
-
+    const base=`https://docs.google.com/spreadsheets/d/${SHEET_ID}`;
+    const url=published?`${base}/pub?gid=${gid}&single=true&output=csv&ts=${Date.now()}`:`${base}/export?format=csv&gid=${gid}&ts=${Date.now()}`;
+    const response=await fetch(url,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('La hoja no pudo descargarse.');
+    return parseCSVtoGVizLike(await response.text());
+  }finally{clearTimeout(timeout);}
 }
-
-
-
-/* =========================================================
-   INICIAR
-========================================================= */
-
-cargar();
-
-</script></body>
+async function readMatrix(gid){
+  let error;
+  for(const get of [()=>fetchGVizJSONP(gid),()=>fetchCSV(gid),()=>fetchCSV(gid,true)]){
+    try{return parseMatrix(await get());}catch(e){error=e;}
+  }
+  throw error;
+}
+/* Rangos y recompensas equivalentes a la tabla original. */
+const RANKS=[
+  {min:0,label:'Sin rango',icon:'⚪',tone:'#698075',tint:'#edf2ef'},
+  {min:10,label:'Trabajador',icon:'🟢',tone:'#2f7d58',tint:'#e9f5eb'},
+  {min:20,label:'Avanzado',icon:'🔵',tone:'#397baa',tint:'#e7f2fa'},
+  {min:30,label:'Experto',icon:'🟣',tone:'#8262b2',tint:'#f0eafa'},
+  {min:40,label:'Maestro',icon:'🟠',tone:'#a87831',tint:'#fff2df'},
+  {min:50,label:'Gran Maestro',icon:'🔴',tone:'#b56568',tint:'#fbe9e7'},
+  {min:60,label:'Heroico',icon:'🟡',tone:'#9a7a1e',tint:'#fbf2d5'},
+  {min:70,label:'Heroico élite',icon:'🟠🔥',tone:'#b07732',tint:'#fcf0da'},
+  {min:80,label:'Heroico arcoíris',icon:'🌈',tone:'#6a66b1',tint:'#ececfb'},
+  {min:90,label:'Gran maestro arcoíris',icon:'🌈🔥',tone:'#6557a6',tint:'#ede8fa'}
+];
+function rankFor(p){return [...RANKS].reverse().find(r=>p>=r.min)||RANKS[0];}
+function obtenerRango(p){const r=rankFor(p);return r.icon+' '+r.label;}
+function rewardParts(p){p=Math.max(0,p||0);return {big:Math.floor(p/30),small:Math.floor((p%30)/10),galaxy:p>=70,rainbow:p>=90};}
+function obtenerRecompensas(p){const r=rewardParts(p);return '✨'+(r.big>5?'🌟×'+r.big:'🌟'.repeat(r.big))+'⭐'.repeat(r.small)+(r.galaxy?' 🌌':'')+(r.rainbow?' 🌈':'');}
+const rewardSVG=(symbol,extra='')=>`<svg class="reward-svg ${extra}" aria-hidden="true"><use href="#${symbol}"/></svg>`;
+function rankGlyph(rank){
+  const symbol=rank.min>=80?'reward-rainbow':rank.min>=70?'rank-fire':'rank-dot';
+  return `<svg class="rank-glyph" aria-hidden="true"><use href="#${symbol}"/></svg>`+(rank.min>=90?'<svg class="rank-glyph" aria-hidden="true"><use href="#rank-fire"/></svg>':'');
+}
+function rewardHTML(p){
+  const r=rewardParts(p),label=`${r.big} estrellas grandes y ${r.small} estrellas pequeñas${r.galaxy?', galaxia':''}${r.rainbow?', arcoíris':''}`;
+  return `<span class="reward-stars" role="img" aria-label="${label}"><span>${r.big||r.small?'':rewardSVG('reward-sparkle')}${rewardSVG('star-face').repeat(r.big>4?1:r.big)}</span>${r.big>4?`<span class="reward-count" aria-hidden="true">×${r.big}</span>`:''}<span>${rewardSVG('star','small').repeat(r.small)}</span>${r.galaxy||r.rainbow?`<span class="extra-rewards">${r.galaxy?rewardSVG('reward-galaxy','galaxy'):''}${r.rainbow?rewardSVG('reward-rainbow'):''}</span>`:''}</span>`;
+}
+const STATE={points:null,attendance:null,activeDate:hoyISO(),followToday:true,view:'cards',busy:false,auto:true,lastSuccess:null,lastAttempt:null,error:'',attendanceError:'',loaded:false,baseline:new Map(),baselineDate:'',baselineReady:false,suppressNext:false,sound:false,presentation:false,nativeFullscreen:false,recent:[]};
+let refreshTimer=null,refreshGeneration=0,viewHasRendered=false;
+const PROJECTOR={page:0,columns:4,count:0,items:[],timer:null,paused:false,delay:8000,date:'',resizeTimer:null};
+function attendanceText(value){return value==='present'?'Asistió':value==='absent'?'No asistió':'Sin registro';}
+function initials(name){return name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();}
+function renderCard(item){
+  const p=item.puntos,r=rankFor(p??0),next=RANKS.find(x=>x.min>(p??0));
+  const progress=next?Math.max(0,Math.min(100,((p??0)-r.min)/(next.min-r.min)*100)):100;
+  const nextText=p===null?'Sin dato de puntos':next?`${numberLabel(next.min-p)} para ${next.label}`:'¡Rango máximo alcanzado!';
+  return `<article class="student-card" data-student-key="${escapeHTML(item.key)}" style="--tone:${r.tone};--tint:${r.tint}"><div class="student-top"><div class="avatar" aria-hidden="true">${escapeHTML(initials(item.nombre))}</div><div><h3 class="student-name">${escapeHTML(item.nombre)}</h3><p class="attendance-tag ${item.attendance}">${icon(item.attendance==='present'?'check':'calendar')}${attendanceText(item.attendance)}</p></div></div><div class="score-line"><div><span class="score" data-score="${p===null?'':p}">${p===null?'—':numberLabel(p)}</span><span class="score-label">Puntos del día</span></div>${rewardHTML(p)}</div><div class="rank"><span class="rank-icon" aria-hidden="true">${rankGlyph(r)}</span>${escapeHTML(p===null?'Por confirmar':r.label)}</div><div class="rank-track" aria-hidden="true"><span style="width:${progress}%"></span></div><p class="next-rank"><span>${escapeHTML(nextText)}</span></p><p class="work-tag ${p>0?'done':''}">${p>0?'✓ Trabajó':p===null?'Puntos por confirmar':'Aún sin puntos registrados'}</p></article>`;
+}
+function renderTableRow(item){
+  const p=item.puntos;
+  return `<tr data-student-key="${escapeHTML(item.key)}"><td><time datetime="${STATE.activeDate}">${STATE.activeDate}</time></td><td class="name-cell">${escapeHTML(item.nombre)}</td><td><span class="small-tag ${item.attendance==='unknown'?'unknown':''}">${attendanceText(item.attendance)}</span></td><td class="table-score"><span data-score="${p===null?'':p}">${p===null?'—':numberLabel(p)}</span></td><td>${p>0?'✓ Sí':p===null?'Sin dato':'Aún sin puntos'}</td><td>${p===null?'Por confirmar':rankGlyph(rankFor(p))+' '+escapeHTML(rankFor(p).label)}</td><td>${rewardHTML(p)}</td></tr>`;
+}
+function emptyContent(items,filtered){
+  let title='¡Todo listo para sumar!',description='Los puntos aparecerán en cuanto se registren. Cada esfuerzo cuenta.',action='zero',label='Ver también sin puntos';
+  if(!STATE.points){title=STATE.error?'No se pudo cargar el tablero':'Preparando las estrellas…';description=STATE.error?'Intenta actualizar de nuevo. Se necesita conexión para consultar los puntos.':'Estamos consultando los puntos y la asistencia.';action='refresh';label='Intentar de nuevo';}
+  else if(!STATE.points.students.length){title='Todavía no hay alumnos registrados';description='Los alumnos aparecerán cuando la hoja tenga sus nombres.';action='';}
+  else if($('#buscador').value.trim()) {title='No encontramos ese nombre en esta vista';description='Revisa la búsqueda y la fecha. También puedes incluir a quienes aún no tienen puntos.';action='clear';label='Quitar búsqueda';}
+  else if(!STATE.points.dateMap.has(STATE.activeDate)){title='Esta fecha aún no tiene puntos registrados';description=STATE.activeDate===hoyISO()?'La consulta se actualiza durante la clase. En cuanto se registren puntos de hoy, aparecerán aquí.':'Puedes elegir otra fecha para consultar los puntos.';action='';}
+  else if(!items.length){title='No hay alumnos presentes en esta fecha';description='El tablero muestra a quienes tienen asistencia registrada. Puedes elegir otra fecha.';action='';}
+  else if(filtered.length===0&&$('#mostrarTodos').checked){title='Sin alumnos para mostrar';description='Revisa la fecha o la búsqueda.';action='';}
+  return `<div class="empty"><svg class="empty-star" aria-hidden="true"><use href="#star"/></svg><h3>${title}</h3><p>${description}</p>${action?`<button class="btn" type="button" data-empty-action="${action}">${label}</button>`:''}</div>`;
+}
+function render(gains=[]){
+  actualizarCabecera();const date=STATE.activeDate,today=hoyISO(),isToday=date===today;
+  $('#filtroFecha').value=date;$('#historical').hidden=isToday;$('#todayBtn').classList.toggle('active',isToday);
+  $('#boardTitle').textContent=isToday?'Las estrellas de hoy':'Las estrellas del '+prettyDate(date,true);
+  $('#boardSubtitle').textContent=isToday?'Cada esfuerzo nos ayuda a crecer.':'Puntos y asistencia de la fecha seleccionada.';
+  $('#summaryDate').textContent=isToday?'Hoy':prettyDate(date,true);
+  $('#table-caption').textContent='Puntos del '+prettyDate(date);
+  const all=itemsForDate(date),eligible=all.filter(x=>x.attendance!=='absent');
+  const query=canonicalName($('#buscador').value),showAll=$('#mostrarTodos').checked;
+  const shown=eligible.filter(x=>(showAll||x.puntos>0)&&(!query||x.canon.includes(query)))
+    .sort((a,b)=>(b.puntos??-Infinity)-(a.puntos??-Infinity)||a.nombre.localeCompare(b.nombre,'es'));
+  const attendance=attendanceForDate(date);
+  $('#totalPoints').textContent=STATE.points?numberLabel(eligible.reduce((sum,x)=>sum+(x.puntos??0),0)):'—';
+  $('#workedCount').textContent=STATE.points?eligible.filter(x=>x.puntos>0).length:'—';
+  $('#workedDetail').textContent='En esta fecha';
+  $('#attendanceCount').textContent=attendance.available?all.filter(x=>x.attendance==='present').length:'—';
+  $('#attendanceDetail').textContent=attendance.available?'de '+all.length+' alumnos':STATE.attendanceError?'Sin conexión de asistencia':'Sin registro de asistencia';
+  $('#boardCount').textContent=STATE.points?`${shown.length} ${shown.length===1?'alumno':'alumnos'} · Por puntos`:'';
+  const empty=shown.length?'':emptyContent(eligible,shown);
+  $('#student-grid').innerHTML=shown.length?shown.map(renderCard).join(''):empty;
+  $('#tablaPuntos').innerHTML=shown.length?shown.map(renderTableRow).join(''):`<tr><td colspan="7">${empty}</td></tr>`;
+  setView(STATE.view);viewHasRendered=true;if(STATE.presentation)renderProjector();
+  if(gains.length&&isToday){
+    const changed=new Map(gains.map(e=>[e.key,e]));
+    for(const el of document.querySelectorAll('[data-student-key]')){
+      const event=changed.get(el.dataset.studentKey);if(!event)continue;
+      el.classList.add('earned');const score=el.querySelector('[data-score]');if(score)animateScore(score,event.from,event.total);
+    }
+  }
+  renderRecent();renderStatus();
+}
+function filtrarTabla(){render();}
+function setView(view){
+  STATE.view=view==='table'?'table':'cards';
+  $('#student-grid').hidden=STATE.view!=='cards';$('#table-wrap').hidden=STATE.view!=='table';
+  $('#cardsBtn').setAttribute('aria-pressed',String(STATE.view==='cards'));$('#tableBtn').setAttribute('aria-pressed',String(STATE.view==='table'));
+}
+function renderStatus(){
+  const status=$('#status'),connection=$('#connection');connection.classList.remove('warning','offline');
+  let message='';
+  if(STATE.error){message=STATE.lastSuccess?'Sin conexión · última consulta conservada':'No se pudo conectar';connection.classList.add('offline');}
+  else if(STATE.busy)message=STATE.lastSuccess?'Actualizando puntos…':'Conectando con el salón…';
+  else if(document.hidden)message='En pausa mientras el tablero está oculto';
+  else if(STATE.attendanceError){message='Puntos actualizados · asistencia sin confirmar';connection.classList.add('warning');}
+  else if(STATE.lastSuccess)message=(STATE.auto?'En vivo':'Actualización manual')+' · '+timeLabel(STATE.lastSuccess);
+  else message='Esperando datos…';
+  if(status.textContent!==message)status.textContent=message;
+  const warnings=[];
+  if(STATE.error)warnings.push(STATE.lastSuccess?'No se pudo actualizar. Conservamos la última consulta y volveremos a intentarlo.':'No se pudo leer la hoja. Comprueba la conexión y que esta hoja siga disponible para consulta.');
+  if(STATE.attendanceError)warnings.push('No se pudo leer la asistencia en esta consulta. Los puntos se muestran con asistencia «Sin registro» hasta poder confirmarla.');
+  if(STATE.points?.students.some(s=>!s.trackable))warnings.push('Hay nombres repetidos sin un ID único. Sus puntos se muestran, pero sus aumentos no generan anuncios para evitar confusiones.');
+  $('#notice').hidden=!warnings.length;$('#notice').textContent=warnings.join(' ');
+  $('#lastUpdate').textContent=STATE.lastSuccess?'Última consulta: '+timeLabel(STATE.lastSuccess)+' · Nuevo Laredo':'Esperando la primera consulta';
+}
+function animateScore(element,from,to){
+  if(reducedMotion.matches||!Number.isFinite(from)){element.textContent=numberLabel(to);return;}
+  const start=performance.now();function frame(now){
+    if(!element.isConnected)return;const t=Math.min(1,(now-start)/700),value=from+(to-from)*(1-Math.pow(1-t,3));
+    element.textContent=numberLabel(t===1?to:Math.round(value));if(t<1)requestAnimationFrame(frame);
+  }requestAnimationFrame(frame);
+}
+/* La referencia avanza solo con una lectura válida de Puntos.
+   No compara la vista filtrada ni recrea anuncios al buscar o cambiar fecha.
+   Primera carga, nuevos alumnos y regreso de segundo plano: sin celebración.
+   Los aumentos entre consultas se agrupan en un único delta por alumno. */
+function detectIncreases(items,today){
+  const quiet=!STATE.baselineReady||STATE.baselineDate!==today||STATE.suppressNext;
+  if(STATE.baselineDate!==today){STATE.baseline=new Map();STATE.recent=[];clearCelebrations();}
+  const gains=[],canCelebrate=!document.hidden&&STATE.activeDate===today;
+  for(const item of items){
+    if(item.puntos===null)continue;
+    const previous=STATE.baseline.get(item.key);
+    if(!quiet&&canCelebrate&&item.trackable&&previous!==undefined&&item.puntos>previous&&item.attendance!=='absent'){
+      gains.push({key:item.key,nombre:item.nombre,from:previous,total:item.puntos,delta:Math.round((item.puntos-previous)*100)/100,date:today,newRank:rankFor(item.puntos).min>rankFor(previous).min});
+    }
+    STATE.baseline.set(item.key,item.puntos);
+  }
+  STATE.baselineDate=today;STATE.baselineReady=true;STATE.suppressNext=false;return gains;
+}
+function scheduleRefresh(){
+  clearTimeout(refreshTimer);refreshTimer=null;
+  if(STATE.auto&&!document.hidden)refreshTimer=setTimeout(()=>void cargar(),REFRESH_MS);
+}
+function setBusy(value){
+  STATE.busy=value;$('#refreshBtn').disabled=value;$('#refreshBtn .icon').classList.toggle('loading-icon',value);
+  $('#board').setAttribute('aria-busy',String(value));renderStatus();
+}
+async function cargar(){
+  if(STATE.busy)return;clearTimeout(refreshTimer);const generation=++refreshGeneration;STATE.lastAttempt=new Date();setBusy(true);
+  try{
+    const [points,attendance]=await Promise.allSettled([readMatrix(GID_PUNTOS),readMatrix(GID_ASISTENCIA)]);
+    if(generation!==refreshGeneration)return;
+    if(points.status==='rejected')throw points.reason;
+    STATE.points=points.value;STATE.attendance=attendance.status==='fulfilled'?attendance.value:null;
+    STATE.attendanceError=attendance.status==='fulfilled'?'':'No se pudo leer Asistencia.';
+    STATE.error='';STATE.lastSuccess=new Date();STATE.loaded=true;
+    if(STATE.followToday)STATE.activeDate=hoyISO();
+    const today=hoyISO(),current=itemsForDate(today),gains=detectIncreases(current,today);
+    reconcileCelebrations(current);render(gains);for(const gain of gains)enqueueCelebration(gain);
+  }catch(error){
+    if(generation!==refreshGeneration)return;STATE.error=error?.message||'No se pudo consultar.';
+    console.warn('Aula Digital: no se pudo actualizar la consulta.');
+    if(!viewHasRendered)render();else renderStatus();
+  }finally{
+    if(generation===refreshGeneration){setBusy(false);scheduleRefresh();}
+  }
+}
+/* CELEBRACIONES. La cola agrupa aumentos pendientes del mismo alumno. */
+const celebrationQueue=[];
+let currentCelebration=null,celebrationTimer=null,leavingTimer=null;
+let audioContext=null,confettiFrame=0;
+let lastPosition=-1;
+function renderRecent(){
+  $('#recent').hidden=!STATE.recent.length;
+  $('#recent-items').innerHTML=STATE.recent.map(e=>`<li>${escapeHTML(e.nombre)} <strong>+${numberLabel(e.delta)}</strong></li>`).join('');
+}
+function rememberGain(event){
+  STATE.recent=[{key:event.key,nombre:event.nombre,delta:event.delta},...STATE.recent.filter(x=>x.key!==event.key)].slice(0,6);renderRecent();
+}
+function enqueueCelebration(event){
+  if(!event.demo&&(document.hidden||STATE.activeDate!==hoyISO()))return;
+  if(!event.demo)rememberGain(event);
+  if(currentCelebration&&!currentCelebration.demo&&currentCelebration.key===event.key){
+    currentCelebration.total=event.total;currentCelebration.delta=Math.round((event.total-currentCelebration.from)*100)/100;
+    currentCelebration.newRank=rankFor(event.total).min>rankFor(currentCelebration.from).min;
+    updateCelebrationText();playChime();return;
+  }
+  const pending=celebrationQueue.find(x=>!x.demo&&x.key===event.key&&x.date===event.date);
+  if(pending){pending.total=event.total;pending.delta=Math.round((event.total-pending.from)*100)/100;pending.newRank=rankFor(event.total).min>rankFor(pending.from).min;}
+  else celebrationQueue.push({...event});
+  playNextCelebration();
+}
+function reconcileCelebrations(items){
+  const byKey=new Map(items.map(x=>[x.key,x]));
+  for(let i=celebrationQueue.length-1;i>=0;i--){
+    const event=celebrationQueue[i];if(event.demo)continue;const item=byKey.get(event.key);
+    if(!item||item.puntos===null||item.attendance==='absent'||item.puntos<=event.from){celebrationQueue.splice(i,1);continue;}
+    event.total=item.puntos;event.delta=Math.round((item.puntos-event.from)*100)/100;event.newRank=rankFor(item.puntos).min>rankFor(event.from).min;
+  }
+  if(currentCelebration&&!currentCelebration.demo){
+    const item=byKey.get(currentCelebration.key);
+    if(!item||item.puntos===null||item.attendance==='absent'||item.puntos<=currentCelebration.from){finishCelebration(true);return;}
+    currentCelebration.total=item.puntos;currentCelebration.delta=Math.round((item.puntos-currentCelebration.from)*100)/100;
+    currentCelebration.newRank=rankFor(item.puntos).min>rankFor(currentCelebration.from).min;updateCelebrationText();
+  }
+}
+function updateCelebrationText(){
+  const event=currentCelebration;if(!event)return;
+  $('#cele-name').textContent=event.nombre;
+  $('#cele-gain').innerHTML='+'+numberLabel(event.delta)+'<span>'+ (event.delta===1?'punto ganado':'puntos ganados')+'</span>';
+  $('#cele-total').textContent=numberLabel(event.total);$('#cele-demo').hidden=!event.demo;
+  $('#cele-rank').hidden=!event.newRank;
+  $('#cele-rank').innerHTML=event.newRank?'Nuevo rango: '+rankGlyph(rankFor(event.total))+' '+escapeHTML(rankFor(event.total).label):'';
+  $('#cele-announcement').textContent=(event.demo?'Prueba. ':'')+`${event.nombre} ganó ${numberLabel(event.delta)} puntos. Hoy tiene ${numberLabel(event.total)} puntos.`+(event.newRank?' Nuevo rango: '+rankFor(event.total).label+'.':'');
+}
+function positionCelebration(random=true){
+  const element=$('#celebration');if(element.hidden)return;
+  const width=window.visualViewport?.width||window.innerWidth,height=window.visualViewport?.height||window.innerHeight;
+  const rect={width:element.offsetWidth,height:element.offsetHeight};
+  const positions=[[.16,.20],[.82,.18],[.5,.45],[.18,.78],[.82,.74]];
+  let choice=lastPosition;
+  if(random){do{choice=Math.floor(Math.random()*positions.length);}while(choice===lastPosition);lastPosition=choice;}
+  const [x,y]=positions[Math.max(0,choice)],left=12+Math.max(0,width-rect.width-24)*x,top=12+Math.max(0,height-rect.height-24)*y;
+  element.style.left=Math.round(left)+'px';element.style.top=Math.round(top)+'px';
+}
+function playNextCelebration(){
+  if(currentCelebration||leavingTimer||document.hidden)return;
+  let event=celebrationQueue.shift();
+  while(event&&!event.demo&&(event.date!==hoyISO()||STATE.activeDate!==hoyISO()))event=celebrationQueue.shift();
+  if(!event)return;
+  currentCelebration=event;stopProjectorTimer();renderProjectorControls();const element=$('#celebration');
+  element.classList.remove('leaving');element.dataset.variant=String(Math.floor(Math.random()*3));
+  const words=['¡Un logro más!','¡Tu esfuerzo suma!','¡Sigue aprendiendo!','¡Una estrella para ti!'];
+  $('#cele-kicker').textContent=event.demo?'¡Así celebramos!':event.newRank?'¡Subiste de rango!':words[Math.floor(Math.random()*words.length)];
+  updateCelebrationText();element.hidden=false;positionCelebration();
+  const rect=element.getBoundingClientRect();burstConfetti(rect.left+rect.width/2,rect.top+50);playChime();
+  const duration=event.demo?3500:celebrationQueue.length>6?2800:4200;
+  celebrationTimer=setTimeout(()=>finishCelebration(),duration);
+}
+function finishCelebration(immediate=false){
+  clearTimeout(celebrationTimer);clearTimeout(leavingTimer);celebrationTimer=null;leavingTimer=null;
+  const element=$('#celebration');
+  const done=()=>{element.hidden=true;element.classList.remove('leaving');currentCelebration=null;leavingTimer=null;playNextCelebration();scheduleProjector();};
+  if(immediate||reducedMotion.matches){done();return;}
+  element.classList.add('leaving');leavingTimer=setTimeout(done,350);
+}
+function clearCelebrations(){
+  celebrationQueue.length=0;clearTimeout(celebrationTimer);clearTimeout(leavingTimer);celebrationTimer=null;leavingTimer=null;currentCelebration=null;
+  $('#celebration').hidden=true;$('#celebration').classList.remove('leaving');$('#cele-announcement').textContent='';stopConfetti();scheduleProjector();
+}
+function stopConfetti(){
+  cancelAnimationFrame(confettiFrame);confettiFrame=0;const canvas=$('#confetti'),ctx=canvas.getContext('2d');if(ctx)ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+function burstConfetti(x,y){
+  stopConfetti();if(reducedMotion.matches||document.hidden)return;
+  const canvas=$('#confetti'),ctx=canvas.getContext('2d');if(!ctx)return;
+  const width=innerWidth,height=innerHeight,dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const colors=['#e9bc49','#7ca47d','#9381b8','#ec9f77','#66a3aa'];
+  const count=width<500?42:65;
+  const particles=Array.from({length:count},()=>({x,y,vx:(Math.random()-.5)*430,vy:-120-Math.random()*350,size:4+Math.random()*5,angle:Math.random()*6.28,spin:(Math.random()-.5)*8,color:colors[Math.floor(Math.random()*colors.length)]}));
+  const start=performance.now();let previous=start;
+  function draw(now){
+    if(document.hidden){stopConfetti();return;}
+    const elapsed=(now-start)/1000,dt=Math.min(.04,(now-previous)/1000);previous=now;ctx.clearRect(0,0,width,height);
+    for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=330*dt;p.angle+=p.spin*dt;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.globalAlpha=Math.max(0,1-(elapsed-1.2)/1.2);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/3,p.size,p.size*.65);ctx.restore();}
+    if(elapsed<2.4)confettiFrame=requestAnimationFrame(draw);else stopConfetti();
+  }confettiFrame=requestAnimationFrame(draw);
+}
+/* Audio generado con Web Audio. Se activa únicamente al tocar el botón. */
+function renderSoundButton(){
+  $('#soundBtn').setAttribute('aria-pressed',String(STATE.sound));$('#soundBtn').classList.toggle('primary',!STATE.sound);$('#soundBtn').classList.toggle('active',STATE.sound);
+  $('#soundBtn').innerHTML=icon(STATE.sound?'sound':'mute')+'<span>'+(STATE.sound?'Sonido activo':'Activar sonido')+'</span>';
+  $('#soundBtn').setAttribute('aria-label',STATE.sound?'Silenciar celebraciones':'Activar sonido de las celebraciones');
+}
+async function toggleSound(){
+  if(STATE.sound){STATE.sound=false;if(audioContext?.state==='running')await audioContext.suspend().catch(()=>{});renderSoundButton();return;}
+  try{
+    const AudioEngine=window.AudioContext||window.webkitAudioContext;if(!AudioEngine)throw new Error('Audio no disponible');
+    if(!audioContext||audioContext.state==='closed')audioContext=new AudioEngine();
+    await audioContext.resume();STATE.sound=audioContext.state==='running';renderSoundButton();
+    if(STATE.sound)playChime();else throw new Error('Audio en pausa');
+  }catch{
+    STATE.sound=false;renderSoundButton();$('#notice').hidden=false;$('#notice').textContent='No se pudo activar el sonido. Toca el botón otra vez o prueba con Chrome. Las celebraciones visuales siguen disponibles.';
+  }
+}
+function playChime(){
+  if(!STATE.sound||!audioContext||document.hidden)return;
+  if(audioContext.state!=='running'){STATE.sound=false;renderSoundButton();return;}
+  const melodies=[[523.25,659.25,783.99],[587.33,739.99,880],[659.25,783.99,987.77]],notes=melodies[Math.floor(Math.random()*melodies.length)];
+  const now=audioContext.currentTime;
+  notes.forEach((frequency,i)=>{
+    const oscillator=audioContext.createOscillator(),gain=audioContext.createGain(),start=now+i*.11;
+    oscillator.type='sine';oscillator.frequency.setValueAtTime(frequency,start);gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.075,start+.015);gain.gain.exponentialRampToValueAtTime(.0001,start+.48);
+    oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(start);oscillator.stop(start+.5);oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};
+  });
+}
+/* Recorrido independiente de la consulta: los refrescos conservan la página
+   y su reloj. Orden por nombre para que los cambios de puntos no salten alumnos. */
+function projectorColumns(){return innerWidth>=1280?4:innerWidth>=960?3:innerWidth>=640?2:1;}
+function stopProjectorTimer(){
+  clearTimeout(PROJECTOR.timer);PROJECTOR.timer=null;
+  $('#projector-progress').style.animation='none';
+}
+function renderProjectorControls(){
+  const p=PROJECTOR,first=p.page*p.columns+1,last=Math.min((p.page+1)*p.columns,p.items.length);
+  $('#projector-pages').textContent=p.items.length?`Alumnos ${first}–${last} de ${p.items.length} · Página ${p.page+1} de ${p.count}`:'Esperando los puntos del grupo';
+  $('#projector-hint').textContent=currentCelebration||leavingTimer?'Celebramos el logro · el recorrido continúa enseguida':p.paused?'Recorrido en pausa · los puntos siguen en vivo':p.count<=1?'Todo el grupo en pantalla':`Todos los alumnos · cambio cada ${p.delay/1000} s`;
+  $('#projector-prev').disabled=p.count<=1;$('#projector-next').disabled=p.count<=1;
+  $('#projector-pause').disabled=p.count<=1;
+  $('#projector-pause').setAttribute('aria-pressed',String(p.paused));
+  $('#projector-pause').innerHTML=icon(p.paused?'play':'pause')+'<span>'+(p.paused?'Continuar':'Pausar')+'</span>';
+}
+function scheduleProjector(){
+  renderProjectorControls();
+  if(!STATE.presentation||PROJECTOR.paused||document.hidden||currentCelebration||leavingTimer||PROJECTOR.count<=1){stopProjectorTimer();return;}
+  if(PROJECTOR.timer!==null)return;
+  const progress=$('#projector-progress');progress.style.animation='none';void progress.offsetWidth;
+  progress.style.animation=`projectorCountdown ${PROJECTOR.delay}ms linear forwards`;
+  PROJECTOR.timer=setTimeout(()=>{PROJECTOR.timer=null;moveProjector(1);},PROJECTOR.delay);
+}
+function applyProjectorPage(animate=false){
+  const track=$('#projector-track');track.classList.toggle('instant',!animate||reducedMotion.matches);
+  track.style.transform=`translateX(-${PROJECTOR.page*100}%)`;
+  for(const [index,page] of [...track.children].entries()){
+    const active=index===PROJECTOR.page;page.inert=!active;page.setAttribute('aria-hidden',String(!active));
+  }
+  renderProjectorControls();
+}
+function moveProjector(direction){
+  if(!STATE.presentation||PROJECTOR.count<=1)return;
+  stopProjectorTimer();
+  const oldPage=PROJECTOR.page;
+  PROJECTOR.page=(PROJECTOR.page+direction+PROJECTOR.count)%PROJECTOR.count;
+  // Al cerrar el ciclo se vuelve al inicio sin atravesar todas las páginas.
+  applyProjectorPage(Math.abs(PROJECTOR.page-oldPage)===1);
+  scheduleProjector();
+}
+function renderProjector(){
+  if(!STATE.presentation)return;
+  const p=PROJECTOR,anchor=p.items[p.page*p.columns]?.key,columns=projectorColumns(),today=hoyISO();
+  const items=itemsForDate(today).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es')||a.key.localeCompare(b.key));
+  if(p.date!==today){p.page=0;p.date=today;stopProjectorTimer();}
+  else if(anchor){const index=items.findIndex(item=>item.key===anchor);if(index>=0)p.page=Math.floor(index/columns);}
+  p.columns=columns;p.items=items;p.count=Math.ceil(items.length/columns);
+  p.page=Math.max(0,Math.min(p.page,Math.max(0,p.count-1)));
+  $('#projector-date').textContent=prettyDate(today);
+  $('#projector-total').textContent=STATE.points?numberLabel(items.reduce((sum,item)=>sum+(item.puntos??0),0)):'—';
+  const track=$('#projector-track');track.style.setProperty('--projector-columns',columns);
+  const pages=[];
+  for(let i=0;i<p.count;i++)pages.push(`<div class="projector-page" role="group" aria-label="Página ${i+1} de ${p.count}">${items.slice(i*columns,(i+1)*columns).map(renderCard).join('')}</div>`);
+  track.innerHTML=pages.length?pages.join(''):`<div class="projector-page"><div class="empty"><svg class="empty-star" aria-hidden="true"><use href="#star"/></svg><h3>${STATE.error?'Esperando conexión':'¡Un salón lleno de estrellas!'}</h3><p>${STATE.error?'Volveremos a intentar la consulta.':STATE.loaded?'Los alumnos aparecerán cuando estén registrados en la hoja.':'Estamos consultando los puntos del grupo.'}</p></div></div>`;
+  // El tamaño real de cada nombre decide si hace falta más espacio.
+  for(const card of track.querySelectorAll('.student-card')){
+    if(card.scrollHeight>card.clientHeight+1)card.classList.add('compact');
+    if(card.scrollHeight>card.clientHeight+1)card.classList.add('tight');
+  }
+  applyProjectorPage(false);scheduleProjector();
+}
+function setPresentation(value){
+  const changed=STATE.presentation!==value;
+  STATE.presentation=value;document.body.classList.toggle('presentation',value);$('#projector').hidden=!value;
+  $('#fullBtn').setAttribute('aria-pressed',String(value));
+  $('#fullBtn').setAttribute('aria-label',value?'Volver a la vista normal':'Proyectar los puntos en vivo');
+  $('#fullBtn').innerHTML=icon(value?'exit':'full')+'<span class="fullscreen-label">'+(value?'Vista normal':'Proyectar en vivo')+'</span>';
+  if(value){
+    if(changed){
+      PROJECTOR.page=0;PROJECTOR.items=[];PROJECTOR.paused=false;
+      STATE.activeDate=hoyISO();STATE.followToday=true;STATE.auto=true;$('#autoRefresh').checked=true;
+      STATE.suppressNext=true;clearCelebrations();window.scrollTo(0,0);
+    }
+    render();scheduleRefresh();
+  }else{stopProjectorTimer();clearTimeout(PROJECTOR.resizeTimer);}
+  positionCelebration(false);
+}
+async function togglePresentation(){
+  if(STATE.presentation){setPresentation(false);if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});return;}
+  setPresentation(true);void cargar();
+  try{await document.documentElement.requestFullscreen?.();}catch{/* La vista horizontal también funciona en ventana. */}
+}
+async function toggleScreen(){
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
+  }catch{/* La vista sigue funcionando en ventana. */}
+}
+document.addEventListener('fullscreenchange',()=>{
+  STATE.nativeFullscreen=Boolean(document.fullscreenElement);
+  $('#screenBtn').setAttribute('aria-label',STATE.nativeFullscreen?'Salir de pantalla completa':'Activar pantalla completa');
+  $('#screenBtn').innerHTML=icon(STATE.nativeFullscreen?'exit':'full')+'<span class="fullscreen-label">'+(STATE.nativeFullscreen?'Salir de pantalla completa':'Pantalla completa')+'</span>';
+});
+document.addEventListener('keydown',e=>{
+  if(!STATE.presentation||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,button,[contenteditable]'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveProjector(e.key==='ArrowRight'?1:-1);}
+  if(e.code==='Space'){e.preventDefault();$('#projector-pause').click();}
+  if(e.key==='Escape'&&!document.fullscreenElement)setPresentation(false);
+});
+window.addEventListener('resize',()=>{
+  positionCelebration(false);stopConfetti();clearTimeout(PROJECTOR.resizeTimer);
+  if(STATE.presentation)PROJECTOR.resizeTimer=setTimeout(()=>{renderProjector();positionCelebration(false);},120);
+});
+window.visualViewport?.addEventListener('resize',()=>positionCelebration(false));
+reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches){stopConfetti();$('#projector-track').classList.add('instant');}});
+$('#screenBtn').addEventListener('click',()=>void toggleScreen());
+$('#projector-prev').addEventListener('click',()=>moveProjector(-1));
+$('#projector-next').addEventListener('click',()=>moveProjector(1));
+$('#projector-pause').addEventListener('click',()=>{PROJECTOR.paused=!PROJECTOR.paused;stopProjectorTimer();scheduleProjector();});
+$('#projector-speed').addEventListener('change',()=>{PROJECTOR.delay=Number($('#projector-speed').value)||8000;stopProjectorTimer();scheduleProjector();});
+$('#soundBtn').addEventListener('click',()=>void toggleSound());
+$('#fullBtn').addEventListener('click',()=>void togglePresentation());
+$('#refreshBtn').addEventListener('click',()=>void cargar());
+$('#demoBtn').addEventListener('click',()=>{
+  if(currentCelebration?.demo||celebrationQueue.some(x=>x.demo))return;
+  enqueueCelebration({key:'__demo__',nombre:'Alumno de ejemplo',from:20,total:30,delta:10,date:hoyISO(),demo:true,newRank:true});
+});
+$('#autoRefresh').addEventListener('change',()=>{STATE.auto=$('#autoRefresh').checked;clearTimeout(refreshTimer);if(STATE.auto)void cargar();renderStatus();});
+$('#filtroFecha').addEventListener('change',()=>{
+  const selected=headerToISO($('#filtroFecha').value);if(!selected){$('#filtroFecha').value=STATE.activeDate;return;}
+  STATE.activeDate=selected;STATE.followToday=selected===hoyISO();clearCelebrations();render();
+});
+$('#todayBtn').addEventListener('click',()=>{STATE.activeDate=hoyISO();STATE.followToday=true;clearCelebrations();render();});
+$('#buscador').addEventListener('input',filtrarTabla);
+$('#mostrarTodos').addEventListener('change',()=>render());
+$('#cardsBtn').addEventListener('click',()=>setView('cards'));$('#tableBtn').addEventListener('click',()=>setView('table'));
+$('#board').addEventListener('click',e=>{
+  const action=e.target.closest('[data-empty-action]')?.dataset.emptyAction;if(!action)return;
+  if(action==='refresh')void cargar();
+  if(action==='zero'){$('#mostrarTodos').checked=true;render();}
+  if(action==='clear'){$('#buscador').value='';render();$('#buscador').focus();}
+});
+document.addEventListener('visibilitychange',()=>{
+  clearTimeout(refreshTimer);stopProjectorTimer();STATE.suppressNext=true;
+  if(document.hidden){clearCelebrations();renderStatus();}
+  else{if(STATE.auto)void cargar();else renderStatus();scheduleProjector();}
+});
+window.addEventListener('online',()=>{if(STATE.auto&&!document.hidden)void cargar();});
+window.addEventListener('pagehide',()=>{clearTimeout(refreshTimer);clearCelebrations();stopProjectorTimer();});
+// Reloj local: conserva Hoy al cambiar de día; no usa la zona del dispositivo.
+setInterval(()=>{
+  if(document.hidden)return;actualizarCabecera();
+  if(STATE.followToday&&STATE.activeDate!==hoyISO()){
+    STATE.activeDate=hoyISO();STATE.suppressNext=true;STATE.recent=[];clearCelebrations();render();if(STATE.auto)void cargar();
+  }
+},30000);
+$('#filtroFecha').value=STATE.activeDate;actualizarCabecera();renderSoundButton();setPresentation(true);void cargar();
+</script>
+</body>
 </html>
