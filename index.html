@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://aula-digital-qr.aula-digital-servicio.workers.dev; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'sha256-X16bzRBGzIZR+QglH6e1SbJqbj2Z4Hy4Yl9bzgxV/po='; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://aula-digital-qr.aula-digital-servicio.workers.dev; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'sha256-sem5JFwZgcas+ClIDo06MfeJQa+doLNKkymy8y1Y/4E='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f7f6">
 <title>Club de las estrellas · Puntos de 3.º A</title>
@@ -141,6 +141,26 @@ body.presentation{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-d
 #toggleCode:focus-visible{outline:3px solid #196b8f;outline-offset:2px}
 #idInput{font-size:max(1rem,16px)}
 @media(max-width:380px){.private-entry #privateCode::placeholder{font-size:.89rem}}
+#search-form .access-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:.6rem;margin:14px 0 7px}
+#search-form .access-heading label,#panel #search-form .access-heading label{margin:0}
+#search-form label[for=privateCode]{margin:14px 0 7px}
+#useSaved[hidden]{display:none!important}
+#useSaved{display:inline-flex;max-width:100%;align-items:center;justify-content:center;gap:.38rem;min-height:44px;padding:.5rem .7rem;border:0;border-radius:12px;background:var(--accent-soft,var(--mint));color:var(--accent-text,var(--green));font:inherit;font-weight:700;font-size:.88rem;text-align:left;line-height:1.22;cursor:pointer;overflow-wrap:anywhere}
+#useSaved svg{flex:none;transform:rotate(-38deg)}
+#useSaved:not(:disabled):hover span,#accessHelp summary:hover{text-decoration:underline}
+#useSaved:disabled{cursor:wait;opacity:.7}
+#search-form .remember-choice{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0 0;font-weight:700;font-size:1rem;line-height:1.32;color:var(--ink);cursor:pointer}
+#rememberAccess{width:21px;height:21px;flex:none;accent-color:var(--accent,var(--green));cursor:pointer;margin:0}
+#search-form #rememberHint,#search-form #pickerNote,#accessHelp{font-size:.9rem;line-height:1.45;overflow-wrap:anywhere;color:var(--muted)}
+#search-form #rememberHint{margin:-3px 0 0;padding-left:31px}
+#search-form #pickerNote{margin:0 0 8px;color:var(--accent-text,var(--green));font-weight:600}
+#pickerNote:empty{display:none}
+#accessHelp{margin-top:.45rem}
+#accessHelp summary{cursor:pointer;font-weight:600;color:var(--accent-text,var(--green));padding:.7rem 0}
+#accessHelp p{margin:0 0 .7rem}
+#panel #search-form #rememberHint,#panel #accessHelp{color:#415c52}
+#useSaved:focus-visible,#rememberAccess:focus-visible,#accessHelp summary:focus-visible{outline:3px solid var(--accent-text,var(--green));outline-offset:3px}
+@media(max-width:340px){#search-form .access-heading{row-gap:6px}#useSaved{font-size:.85rem}}
 
 </style>
 </head>
@@ -173,14 +193,38 @@ body.presentation{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-d
 <main class="shell" id="main">
 <section class="hero" aria-labelledby="page-title"><div class="hero-copy"><div class="eyebrow">Club de las estrellas <span class="group-pill" id="grupo">3.º A</span></div><h1>¡Cada punto <span>cuenta!</span></h1><p id="page-title">Aprendemos, participamos y celebramos cada logro.</p><div class="hero-bottom"><p class="date-line" id="fecha"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span></span></p></div></div><div class="hero-art" aria-hidden="true"><span class="orbit"></span><svg class="hero-star"><use href="#star-face"/></svg><svg class="mini-star s1"><use href="#star"/></svg><svg class="mini-star s2"><use href="#star"/></svg><svg class="mini-star s3"><use href="#star"/></svg><span class="art-tag">Pequeños pasos, grandes logros.</span></div></section>
 <div id="panel">
-<form id="search-form" autocomplete="off">
+<form id="search-form" method="post" autocomplete="off">
   <h2>Consulta individual</h2>
   <p>Pegue su ID de siempre y la misma clave que usa en Trabajos.</p>
-  <label for="idInput">ID escolar</label>
-  <input id="idInput" required spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="96" placeholder="ID de la tarjeta" enterkeyhint="next">
-  <label for="privateCode">Clave de la familia</label>
-  <div class="private-entry"><input id="privateCode" required type="password" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="64" placeholder="Pegue su clave privada" enterkeyhint="go"><button type="button" aria-controls="privateCode" aria-pressed="false" id="toggleCode">Ver</button></div>
-  <button class="btn" id="goBtn">Consultar puntos</button>
+  <div class="access-heading">
+  <label class="field-label" for="idInput">ID escolar</label>
+  <button id="useSaved" hidden type="button" aria-controls="idInput privateCode">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 6a6 6 0 1 0 0 6h3v-3h3V6z"/><circle cx="7" cy="9" r="1"/></svg>
+    <span>Usar datos guardados</span>
+  </button>
+</div>
+<p id="pickerNote" role="status" aria-live="polite"></p>
+<input id="idInput" class="field" name="username" type="text" autocomplete="username" required autocapitalize="characters" spellcheck="false" autocorrect="off" maxlength="96" placeholder="Incluya ID al inicio" enterkeyhint="next">
+<label class="field-label" for="privateCode">Clave de la familia</label>
+<div class="private-entry">
+  <input id="privateCode" class="field" name="password" required type="password" autocomplete="current-password" spellcheck="false" autocapitalize="none" autocorrect="off" maxlength="64" placeholder="Pegue su clave privada" enterkeyhint="go">
+  <button type="button" aria-controls="privateCode" aria-pressed="false" id="toggleCode">Ver</button>
+</div>
+<label class="remember-choice" for="rememberAccess">
+  <input id="rememberAccess" type="checkbox" autocomplete="off" aria-describedby="rememberHint">
+  <span>Recordar ID y clave</span>
+</label>
+<p id="rememberHint" aria-live="polite">Solo en su dispositivo personal.</p>
+
+  <button class="btn" id="goBtn" type="submit">Consultar puntos</button>
+  
+<details id="accessHelp">
+  <summary>Cómo usar o borrar un acceso guardado</summary>
+  <p>Al consultar, acepte «Guardar» si su navegador lo ofrece. La próxima vez, toque el campo ID y elija el acceso del alumno. Funciona en Trabajos y Puntos.</p>
+  <p>Si no aparece la opción, abra el gestor de contraseñas del navegador. Ahí puede agregar o borrar el acceso de <strong>user58381.github.io</strong> con el ID como usuario.</p>
+  <p>Cerrar la consulta no borra lo guardado. Si comparte el equipo, rechace el aviso de guardado.</p>
+</details>
+
   <p class="private">Si perdió su clave, escríbale al docente por privado. La consulta se cierra tras 10 minutos de inactividad.</p>
 </form>
 <section id="personal" hidden>
@@ -201,6 +245,13 @@ body.presentation{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-d
 'use strict';
 // Módulo de lectura para las páginas de consulta ya existentes.
 // El ID y la clave se escriben en la página. Ninguno pasa por la URL.
+function normalizeFamilyKey(value) {
+  // Las reposiciones que emite la app conservan su formato hexadecimal.
+  const pasted=String(value??'').replace(/[\s\u200b-\u200f\ufeff-]/gu,'');
+  if(/^[A-HJ-NP-Z2-9]{8}$/i.test(pasted))return pasted.toUpperCase();
+  return /^[0-9a-f]{48}$/i.test(pasted)?pasted.toLowerCase():'';
+}
+
 function createFamilyClient(group, endpoint) {
   let proof = '';
   let active = null;
@@ -243,11 +294,8 @@ function createFamilyClient(group, endpoint) {
   async function read(id, entered) {
     let local=proof;
     if (entered!==null) {
-      // Las reposiciones que emite la app conservan su formato hexadecimal.
-      const pasted=String(entered).replace(/[\s\u200b-\u200f\ufeff-]/gu,'');
-      const short=/^[A-HJ-NP-Z2-9]{8}$/i.test(pasted);
-      const key=short?pasted.toUpperCase():pasted.toLowerCase();
-      if ((!short&&!/^[0-9a-f]{48}$/.test(key))||!normalize(id)) throw denied();
+      const key=normalizeFamilyKey(entered);
+      if(!key||!normalize(id))throw denied();
       local=await hash(JSON.stringify([group,normalize(id),key]));
     }
     if (!local) throw denied();
@@ -323,23 +371,121 @@ function createFamilyClient(group, endpoint) {
   return Object.freeze({read,clear});
 }
 
-// Controles comunes a las dos páginas. No conservar credenciales en el navegador.
-(() => {
-  const field=document.getElementById('privateCode');
-  const toggle=document.getElementById('toggleCode');
-  const id=document.getElementById('idInput');
-  function show(visible) {
+// Solo el gestor del navegador puede guardar el acceso. Nunca se persiste la
+// clave, el ID ni la prueba de consulta en el almacenamiento del sitio.
+const accessControls=(()=>{
+  const el=name=>document.getElementById(name);
+  const form=el('search-form'), id=el('idInput'), field=el('privateCode');
+  const toggle=el('toggleCode'), remember=el('rememberAccess'), hint=el('rememberHint');
+  const use=el('useSaved'), note=el('pickerNote');
+  const manager=(()=>{
+    try {
+      if(window.isSecureContext && window.top===window && typeof window.PasswordCredential==='function')
+        return navigator.credentials;
+    }catch{}
+    return null;
+  })();
+  const message=el('search-status')||el('status');
+  id.setAttribute('aria-describedby',message.id);
+  field.setAttribute('aria-describedby',message.id);
+  let picker=null;
+  use.hidden=typeof manager?.get!=='function';
+
+  function show(visible){
     field.type=visible?'text':'password';
     toggle.textContent=visible?'Ocultar':'Ver';
     toggle.setAttribute('aria-label',visible?'Ocultar clave':'Ver clave');
     toggle.setAttribute('aria-pressed',String(visible));
   }
+  function preference(){
+    // Los campos admiten autocompletar incluso si el navegador no expone
+    // PasswordCredential. El usuario confirma cualquier guardado en su gestor.
+    form.autocomplete=remember.checked?'on':'off';
+    hint.textContent=remember.checked
+      ? 'Si el navegador pregunta, elija «Guardar». Use solo su dispositivo personal.'
+      : 'Solo en su dispositivo personal.';
+  }
+  function cancelPicker(){
+    if(picker)picker.abort();
+    picker=null;
+    use.disabled=false;
+    note.textContent='';
+  }
+  async function choose(){
+    if(picker||use.disabled||use.hidden)return;
+    show(false);
+    const request=picker=new AbortController();
+    use.disabled=true;
+    note.textContent='';
+    try{
+      const data=await manager.get({password:true,mediation:'required',signal:request.signal});
+      if(picker!==request)return;
+      const username=String(data?.id??'').trim().toUpperCase();
+      const secret=normalizeFamilyKey(data?.password);
+      if(data?.type==='password' && /^ID[0-9A-F]{8}$/.test(username) && secret){
+        show(false);
+        id.value=username;
+        field.value=secret;
+        message.textContent='';
+        id.removeAttribute('aria-invalid');
+        note.textContent='Datos listos. Compruebe el ID antes de consultar.';
+        el('goBtn').focus();
+        return;
+      }
+    }catch{
+      // Cancelación, gestor bloqueado o sin accesos para este sitio.
+    }finally{
+      if(picker===request){picker=null;use.disabled=false;}
+    }
+    if(request.signal.aborted)return;
+    note.textContent='Toque el campo ID para elegir un acceso o escriba sus datos.';
+    id.focus();
+  }
+  function busy(value){
+    if(value){
+      cancelPicker();
+      show(false);
+    }else{
+      field.value='';
+    }
+    toggle.disabled=use.disabled=remember.disabled=value;
+  }
+  function success(username,entered){
+    // Solo tras verificar el acceso y el contenido del alumno. Nunca al actualizar.
+    if(remember.checked && typeof manager?.store==='function'){
+      try{
+        const data=new PasswordCredential({
+          id:String(username).trim().toUpperCase(),password:normalizeFamilyKey(entered)
+        });
+        // Si el usuario cancela, la consulta ya abierta sigue funcionando.
+        void manager.store(data).catch(()=>{});
+      }catch{}
+    }
+    reset();
+  }
+  function reset(){
+    cancelPicker();
+    show(false);
+    field.value=id.value='';
+    remember.checked=false;
+    id.removeAttribute('aria-invalid');
+    el('accessHelp').open=false;
+    preference();
+  }
   toggle.addEventListener('click',()=>show(field.type==='password'));
-  document.getElementById('search-form').addEventListener('submit',()=>show(false),true);
+  remember.addEventListener('change',preference);
+  use.addEventListener('click',choose);
+  id.addEventListener('input',cancelPicker);
+  field.addEventListener('input',cancelPicker);
+  form.addEventListener('submit',()=>{cancelPicker();show(false);},true);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)show(false);});
-  window.addEventListener('pagehide',()=>{show(false);id.value='';field.value='';});
+  window.addEventListener('pagehide',reset);
+  remember.checked=false;
   show(false);
+  preference();
+  return {busy,success,reset};
 })();
+
 
 const family=createFamilyClient("bce05ba2e4ef72b72fc3d38fb5296352a89dad26924a568b4c7436ee97c8040a","https://aula-digital-qr.aula-digital-servicio.workers.dev/v2/family");
 const GROUP_LABEL='3.º A',SCHOOL_TIME_ZONE='America/Matamoros';
@@ -437,7 +583,7 @@ function notify(text,warning=false){
 function closeView(message=''){
   seq++;active=null;family.clear();
   clearTimeout(renewTimer);clearTimeout(idleTimer);
-  byId('auto').checked=false;byId('privateCode').value='';byId('idInput').value='';
+  byId('auto').checked=false;accessControls.reset();
   field.value='';
   for(const id of ['card','byDate','attendanceInfo'])byId(id).replaceChildren();
   byId('studentTitle').textContent='Mis puntos';
@@ -456,7 +602,7 @@ function resetIdle(){
   idleTimer=setTimeout(expired,600005);
 }
 function setBusy(value){
-  busy=value;byId('goBtn').disabled=byId('update').disabled=value;
+  busy=value;accessControls.busy(value);byId('goBtn').disabled=byId('update').disabled=value;
   byId('idInput').disabled=byId('privateCode').disabled=value;
 }
 function schedule(){
@@ -498,7 +644,6 @@ async function readPoints(refresh){
   const generation=++seq;
   const id=refresh?active.id:byId('idInput').value.trim();
   const entered=refresh?null:byId('privateCode').value.trim();
-  byId('privateCode').value='';
   setBusy(true);notify('Consultando los puntos…');
   try{
     const {points,attendance}=await family.read(id,entered);
@@ -512,11 +657,12 @@ async function readPoints(refresh){
     }
     if(!refresh){
       deadline=Date.now()+600000;resetIdle();
-      byId('idInput').value='';form.hidden=true;personal.hidden=false;
+      form.hidden=true;personal.hidden=false;
       byId('studentTitle').focus();
     }
     if(followToday)field.value=hoyISO();
     draw();notify('Última consulta · '+timeLabel(new Date()));
+    if(!refresh)accessControls.success(id,entered);
   }catch(e){
     if(seq!==generation)return;
     const message=e.publicMessage||'No se pudo completar la consulta.';
